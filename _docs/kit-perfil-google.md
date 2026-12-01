@@ -26,7 +26,7 @@ Completar con las capturas de **Perfil → Rendimiento** (últimos 6 meses) ante
 - **Categoría principal:** «Gimnasio de artes marciales» o «Escuela de kickboxing» [CONFIRMAR en el panel cuál ofrece Google en español; elegir la más específica que exista].
 - **Categorías secundarias** (solo las reales): «Gimnasio de Muay Thai», «Escuela de artes marciales mixtas» o «Club de MMA», «Gimnasio de lucha», «Gimnasio de boxeo» si dan boxeo [CONFIRMAR nombres exactos en el panel].
 - **Sitio web:** `https://bonatifightclub.com.ar/`
-- **Teléfono principal:** +54 9 261 571-0531 (Walter, K1 / Muay Thai). **Adicional:** +54 9 261 467-1743 (Tapa Team, MMA / Wrestling). Activar **chat por WhatsApp** si el panel lo ofrece.
+- **Teléfono principal:** +54 9 261 571-0531 (Walter, único número de contacto). Activar **chat por WhatsApp** si el panel lo ofrece.
 - **Dirección:** Balcarce 230, Godoy Cruz, Mendoza. **Revisar el pin**: la web tiene dos coordenadas que difieren en 669 m (ver auditoría). Ubicar el pin exactamente en la puerta y usar esas coordenadas en la web.
 - **Horario** (igual al de la web): lunes a viernes 08:30–11:00 y 15:00–21:30; lunes, martes y jueves también 22:00–23:00 [CONFIRMAR horario de Tapa Team y si abren sábados].
 - **Servicios**, cada uno con descripción y link:

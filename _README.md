@@ -133,8 +133,7 @@ npx vercel
 
 ## Contactos operativos
 
-- **WhatsApp K1 / Muay Thai** (Walter): +54 9 261 571-0531
-- **WhatsApp MMA / Wrestling** (Tapa Team): +54 9 261 467-1743
+- **WhatsApp** (Walter, único número de contacto): +54 9 261 571-0531
 - **Instagram**: [@bonati_fightclub](https://instagram.com/bonati_fightclub)
 - **Dirección**: Balcarce 230, Godoy Cruz, Mendoza, Argentina
 

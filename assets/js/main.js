@@ -186,7 +186,7 @@
       if (timeSlot) parts.push(`Prefiero horario de ${timeSlot}.`);
       parts.push('¿Pueden darme información sobre las clases?');
 
-      const waNumber = modality === 'MMA / Wrestling' ? '5492614671743' : '5492615710531';
+      const waNumber = '5492615710531';
       const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(parts.join(' '))}`;
       window.open(url, '_blank', 'noopener');
     });

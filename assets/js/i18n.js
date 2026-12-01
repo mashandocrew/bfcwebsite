@@ -6,7 +6,6 @@
 
 const BFC_I18N = {
   es: {
-    choose: { title: '¿Qué querés entrenar?', k1: 'K1 / Muay Thai', k1by: 'Con Walter Bonati y Gastón Silva', mma: 'MMA / Wrestling', mmaby: 'Con Tapa Team' },
     nav: {
       home: 'Inicio',
       academy: 'Academia',
@@ -189,7 +188,7 @@ const BFC_I18N = {
       q4: '¿Tienen clases para principiantes y para todos los niveles?',
       a4: 'Sí. Los grupos son mixtos y el trabajo es progresivo: desde quien entrena por salud y estado físico hasta atletas que compiten a nivel nacional e internacional.',
       q5: '¿Cómo me anoto para una clase de prueba?',
-      a5: 'Escribinos por WhatsApp al +54 9 261 571-0531 para K1 y Muay Thai, o al +54 9 261 467-1743 para MMA y Wrestling, y coordinamos el día y el horario de tu primera clase. Las 2 primeras clases son gratis.',
+      a5: 'Escribinos por WhatsApp al +54 9 261 571-0531 y coordinamos el día y el horario de tu primera clase. Las 2 primeras clases son gratis.',
       q6: '¿Cuánto cuesta la cuota?',
       a6: 'Depende de cuántos días por semana entrenes: 3, 4 o 5. Escribinos por WhatsApp indicando cuántos días querés entrenar y te enviamos el valor de tu plan.',
       q7: '¿Desde qué edad se puede entrenar?',
@@ -204,8 +203,7 @@ const BFC_I18N = {
       addr: 'Balcarce 230',
       city: 'Godoy Cruz, Mendoza',
       mapLoad: 'Ver mapa interactivo', mapDir: 'Cómo llegar',
-      walter: 'Walter · K1 / Muay Thai',
-      tapa: 'Tapa Team · MMA / Wrestling',
+      walter: 'WhatsApp · Walter Bonati',
       ig: 'Instagram oficial',
       formName: 'Tu nombre',
       formPlaceholderName: 'Nombre y apellido',
@@ -232,7 +230,6 @@ const BFC_I18N = {
   },
 
   en: {
-    choose: { title: 'What do you want to train?', k1: 'K1 / Muay Thai', k1by: 'With Walter Bonati and Gastón Silva', mma: 'MMA / Wrestling', mmaby: 'With Tapa Team' },
     nav: {
       home: 'Home', academy: 'Academy', schedule: 'Schedule', coaches: 'Coaches',
       tapa: 'Tapa Team', teens: 'Teens', store: 'Store', contact: 'Contact', cta: 'Train now',
@@ -370,7 +367,7 @@ const BFC_I18N = {
       q4: 'Do you have classes for beginners and all levels?',
       a4: 'Yes. Groups are mixed and the work is progressive: from people training for health and fitness to athletes competing nationally and internationally.',
       q5: 'How do I book a trial class?',
-      a5: 'Message us on WhatsApp at +54 9 261 571-0531 for K1 and Muay Thai, or +54 9 261 467-1743 for MMA and Wrestling, and we will set the day and time of your first class. Your first 2 classes are free.',
+      a5: 'Message us on WhatsApp at +54 9 261 571-0531 and we will set the day and time of your first class. Your first 2 classes are free.',
       q6: 'How much is the monthly fee?',
       a6: 'It depends on how many days a week you train: 3, 4 or 5. Message us on WhatsApp with the number of days you want to train and we will send you the price of your plan.',
       q7: 'From what age can I train?',
@@ -384,7 +381,7 @@ const BFC_I18N = {
       lead: 'Your first 2 classes are free. Message the line for your discipline.',
       addr: '230 Balcarce St.', city: 'Godoy Cruz, Mendoza',
       mapLoad: 'Open interactive map', mapDir: 'Get directions',
-      walter: 'Walter · K1 / Muay Thai', tapa: 'Tapa Team · MMA / Wrestling', ig: 'Official Instagram',
+      walter: 'WhatsApp · Walter Bonati', ig: 'Official Instagram',
       formName: 'Your name', formPlaceholderName: 'Full name',
       formAge: 'Your age', formAgePlaceholder: 'E.g. 25',
       formModality: 'Discipline you are interested in',
@@ -404,7 +401,6 @@ const BFC_I18N = {
   },
 
   pt: {
-    choose: { title: 'O que você quer treinar?', k1: 'K1 / Muay Thai', k1by: 'Com Walter Bonati e Gastón Silva', mma: 'MMA / Wrestling', mmaby: 'Com o Tapa Team' },
     nav: {
       home: 'Início', academy: 'Academia', schedule: 'Horários', coaches: 'Professores',
       tapa: 'Tapa Team', teens: 'Adolescentes', store: 'Loja', contact: 'Contato', cta: 'Treinar agora',
@@ -542,7 +538,7 @@ const BFC_I18N = {
       q4: 'Têm aulas para iniciantes e para todos os níveis?',
       a4: 'Sim. As turmas são mistas e o trabalho é progressivo: de quem treina por saúde e condicionamento a atletas que competem em nível nacional e internacional.',
       q5: 'Como marco uma aula experimental?',
-      a5: 'Fale conosco no WhatsApp pelo +54 9 261 571-0531 para K1 e Muay Thai, ou +54 9 261 467-1743 para MMA e Wrestling, e combinamos o dia e o horário da sua primeira aula. As 2 primeiras aulas são grátis.',
+      a5: 'Fale conosco no WhatsApp pelo +54 9 261 571-0531 e combinamos o dia e o horário da sua primeira aula. As 2 primeiras aulas são grátis.',
       q6: 'Quanto custa a mensalidade?',
       a6: 'Depende de quantos dias por semana você treina: 3, 4 ou 5. Escreva para nós no WhatsApp informando quantos dias quer treinar e enviaremos o valor do seu plano.',
       q7: 'A partir de que idade posso treinar?',
@@ -556,7 +552,7 @@ const BFC_I18N = {
       lead: 'As 2 primeiras aulas são grátis. Fale com a linha da sua modalidade.',
       addr: 'Balcarce 230', city: 'Godoy Cruz, Mendoza',
       mapLoad: 'Ver mapa interativo', mapDir: 'Como chegar',
-      walter: 'Walter · K1 / Muay Thai', tapa: 'Tapa Team · MMA / Wrestling', ig: 'Instagram oficial',
+      walter: 'WhatsApp · Walter Bonati', ig: 'Instagram oficial',
       formName: 'Seu nome', formPlaceholderName: 'Nome e sobrenome',
       formAge: 'Sua idade', formAgePlaceholder: 'Ex: 25',
       formModality: 'Modalidade de interesse',

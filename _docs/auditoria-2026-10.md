@@ -157,7 +157,7 @@ Perfil de Empresa de Google (categorías, servicios con link, horario por turno,
 
 ## 8. Inventario técnico: no tocar
 
-- **GA4:** `G-04MT2XNK8L` en todas las páginas. Eventos nuevos (`assets/js/tracking.js`): `whatsapp_click` (parámetro `linea`: `k1_muay_thai` / `mma_wrestling`), `instagram_click`, `maps_click`. Se detectan por el `href` (`wa.me/5492615710531`, `wa.me/5492614671743`): si cambia un número, actualizar `tracking.js`.
+- **GA4:** `G-04MT2XNK8L` en todas las páginas. Eventos nuevos (`assets/js/tracking.js`): `whatsapp_click`, `instagram_click`, `maps_click`. Se detectan por el `href` (`wa.me/5492615710531`, único número del sitio): si cambia un número, actualizar `tracking.js`.
 - **Ids de sección** (menú y anclas): `#home`, `#academy`, `#champions`, `#history`, `#coaches`, `#schedule`, `#tapa`, `#galeria`, `#reviews`, `#faq`, `#contact`.
 - **JS:** `#contactForm` (abre WhatsApp según modalidad), `#revForm`, `#revStarPicker`, `#revGoogleBtn`, `#reviews-grid`, `#galleryGrid`, `#gallerySwipeHint`, `[data-disc-carousel]`, `[data-champions-quote]`, `.count[data-target]`, `#navToggle`, `#navLinks`.
 - **i18n:** todo `data-i18n`, `data-i18n-html`, `data-i18n-list`, `data-i18n-placeholder`. **Cualquier cambio de texto va en el HTML y en `assets/js/i18n.js`** (si no, el JS pisa el texto nuevo).
