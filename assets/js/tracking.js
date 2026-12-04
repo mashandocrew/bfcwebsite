@@ -1,6 +1,6 @@
 /* =====================================================
    BFC — Eventos de conversión para GA4
-   Mide clics a WhatsApp, Instagram y Google Maps en todo el sitio.
+   Mide clics a WhatsApp, Instagram, Google Maps y BFC ID en todo el sitio.
    Delegado en document: también cubre links que agrega JS (tienda, formularios).
    ===================================================== */
 (function () {
@@ -34,6 +34,13 @@
       send('instagram_click', { link_url: href, link_text: label });
     } else if (/maps\.google\.|google\.com\/maps/.test(href)) {
       send('maps_click', { link_text: label });
+    } else if (/socios\.bonatifightclub\.com\.ar/.test(href)) {
+      /* BFC ID: destino según la ruta (/prueba = clase de prueba; el resto = acceso de socios) */
+      var u = null;
+      try { u = new URL(href); } catch (err) {}
+      var destino = u && /^\/prueba(\/|$)/.test(u.pathname) ? 'prueba' : 'socios';
+      var idioma = (u && u.searchParams.get('lang')) || document.documentElement.lang || 'es';
+      send('bfcid_click', { destino: destino, link_text: label, idioma: idioma.slice(0, 2) });
     }
   }, true);
 

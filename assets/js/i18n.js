@@ -18,7 +18,8 @@ const BFC_I18N = {
       faq: 'Preguntas frecuentes', contactFull: 'Contacto y ubicación',
       store: 'Tienda',
       contact: 'Contacto',
-      cta: 'Entrenar ahora'
+      cta: 'Entrenar ahora',
+      trial: 'Clase de prueba', members: 'Socios'
     },
     hero: {
       location: 'Godoy Cruz · Mendoza · Argentina',
@@ -29,6 +30,7 @@ const BFC_I18N = {
       sub: 'Kickboxing K1, Muay Thai y MMA en Godoy Cruz, Mendoza. Desde 2010.',
       cta1: 'Comenzar a entrenar',
       cta2: 'Ver la academia',
+      ctaTrial: 'Clase de prueba',
       scroll: 'Deslizá para ver más'
     },
     counters: {
@@ -235,14 +237,15 @@ const BFC_I18N = {
       tapa: 'Tapa Team', teens: 'Teens', store: 'Store', contact: 'Contact', cta: 'Train now',
       classes: 'Classes', club: 'The club', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA & Wrestling',
       history: 'History', champions: 'Champions', gallery: 'Gallery', reviews: 'Reviews',
-      faq: 'FAQ', contactFull: 'Contact & location'
+      faq: 'FAQ', contactFull: 'Contact & location',
+      trial: 'Trial class', members: 'Members'
     },
     hero: {
       location: 'Godoy Cruz · Mendoza · Argentina',
       tag: 'K1 · Muay Thai · MMA · Wrestling',
       l1: 'Bonati', l2: 'Fight', l3: 'Club',
       sub: 'K1 kickboxing, Muay Thai and MMA in Godoy Cruz, Mendoza. Since 2010.',
-      cta1: 'Start training', cta2: 'Explore the gym',
+      cta1: 'Start training', cta2: 'Explore the gym', ctaTrial: 'Trial class',
       scroll: 'Scroll to discover'
     },
     counters: {
@@ -406,14 +409,15 @@ const BFC_I18N = {
       tapa: 'Tapa Team', teens: 'Adolescentes', store: 'Loja', contact: 'Contato', cta: 'Treinar agora',
       classes: 'Aulas', club: 'O clube', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA e Wrestling',
       history: 'História', champions: 'Campeões', gallery: 'Galeria', reviews: 'Avaliações',
-      faq: 'Perguntas frequentes', contactFull: 'Contato e localização'
+      faq: 'Perguntas frequentes', contactFull: 'Contato e localização',
+      trial: 'Aula experimental', members: 'Sócios'
     },
     hero: {
       location: 'Godoy Cruz · Mendoza · Argentina',
       tag: 'K1 · Muay Thai · MMA · Wrestling',
       l1: 'Bonati', l2: 'Fight', l3: 'Club',
       sub: 'Kickboxing K1, Muay Thai e MMA em Godoy Cruz, Mendoza. Desde 2010.',
-      cta1: 'Começar a treinar', cta2: 'Conhecer a academia',
+      cta1: 'Começar a treinar', cta2: 'Conhecer a academia', ctaTrial: 'Aula experimental',
       scroll: 'Deslize para descobrir'
     },
     counters: {
@@ -600,6 +604,14 @@ const BFC_I18N = {
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       const v = resolvePath(dict, el.dataset.i18nPlaceholder);
       if (typeof v === 'string') el.placeholder = v;
+    });
+    // Links a BFC ID (socios.bonatifightclub.com.ar): llevan el idioma elegido en ?lang=
+    document.querySelectorAll('a[data-bfcid]').forEach(a => {
+      try {
+        const u = new URL(a.href);
+        u.searchParams.set('lang', lang);
+        a.href = u.toString();
+      } catch (e) {}
     });
     // Lang switch UI
     document.querySelectorAll('[data-lang]').forEach(btn => {
