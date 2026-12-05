@@ -44,7 +44,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="dns-prefetch" href="https://kmlobikkamhnzkmbtckg.supabase.co" />
-<link rel="stylesheet" href="assets/css/main.css?v=17" />
+<link rel="stylesheet" href="assets/css/main.css?v=18" />
 <link rel="stylesheet" href="assets/css/animations.css?v=6" />
 
 <!-- Phosphor icons: subconjunto local (14 íconos, ~7 KB) en lugar del CDN completo -->
@@ -107,37 +107,21 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday"
-          ],
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           "opens": "08:30",
-          "closes": "11:00"
+          "closes": "11:30"
         },
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday"
-          ],
+          "dayOfWeek": ["Monday", "Tuesday", "Thursday"],
           "opens": "15:00",
-          "closes": "21:30"
+          "closes": "23:00"
         },
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Thursday"
-          ],
-          "opens": "22:00",
-          "closes": "23:00"
+          "dayOfWeek": ["Wednesday", "Friday"],
+          "opens": "15:00",
+          "closes": "22:00"
         }
       ],
       "sport": [
@@ -373,7 +357,7 @@
           "name": "¿Dónde están y en qué horarios entrenan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Estamos en Balcarce 230, Godoy Cruz, Mendoza. Entrenamos de lunes a viernes con turnos de mañana (08:30 y 10:00), tarde (15:00, 16:30 y 17:30) y noche (19:00 y 20:30). El turno de las 22:00 es lunes, martes y jueves. MMA y Wrestling (Tapa Team): lunes, miércoles y viernes de 20:00 a 21:30."
+            "text": "Estamos en Balcarce 230, Godoy Cruz, Mendoza. Entrenamos de lunes a viernes con turnos de mañana (08:30 y 10:00), tarde (15:00, 16:30 y 17:30) y noche (19:00 y 20:30). El turno de las 22:00 es lunes, martes y jueves. Las clases duran 1 h 30, menos las de 16:30 y 22:00, que duran 1 h. MMA, Jiu-jitsu y Wrestling (Tapa Team): lunes, miércoles y viernes de 20:00 a 21:30."
           }
         },
         {
@@ -807,7 +791,7 @@
       <p data-i18n="sch.lead">Clases de lunes a viernes para todos los niveles. ¿Sin horario? Escribinos y armamos uno.</p>
     </header>
 
-    <div class="schedule-grid reveal">
+    <div class="schedule-grid reveal" data-horarios>
       <article class="fight-card">
         <header class="fight-card-head">
           <div>
@@ -815,11 +799,11 @@
           </div>
           <div class="fc-days" data-i18n="sch.walter.days">LUN · MAR · MIÉ · JUE · VIE</div>
         </header>
-        <div class="fc-slot"><span class="fc-time">08:30</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
-        <div class="fc-slot"><span class="fc-time">15:00</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
-        <div class="fc-slot"><span class="fc-time">17:30</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
-        <div class="fc-slot"><span class="fc-time">19:00</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
-        <div class="fc-slot"><span class="fc-time">20:30</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">08:30<small class="fc-fin"> – 10:00</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">15:00<small class="fc-fin"> – 16:30</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">17:30<small class="fc-fin"> – 19:00</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">19:00<small class="fc-fin"> – 20:30</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">20:30<small class="fc-fin"> – 22:00</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
       </article>
 
       <article class="fight-card">
@@ -829,10 +813,10 @@
           </div>
           <div class="fc-days" data-i18n="sch.gaston.days1">LUN · MAR · MIÉ · JUE · VIE</div>
         </header>
-        <div class="fc-slot"><span class="fc-time">10:00</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
-        <div class="fc-slot"><span class="fc-time">16:30</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">10:00<small class="fc-fin"> – 11:30</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">16:30<small class="fc-fin"> – 17:30</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
         <div class="fc-slot-sep"><span data-i18n="sch.gaston.days2">LUN · MAR · JUE</span></div>
-        <div class="fc-slot"><span class="fc-time">22:00</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">K1 / Muay Thai</span></div>
+        <div class="fc-slot"><span class="fc-time">22:00<small class="fc-fin"> – 23:00</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc1">Kick / K1 / Muay Thai</span></div>
       </article>
 
       <article class="fight-card">
@@ -842,7 +826,7 @@
           </div>
           <div class="fc-days" data-i18n="sch.tapa.days">LUN · MIÉ · VIE</div>
         </header>
-        <div class="fc-slot"><span class="fc-time">20:00</span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc3">MMA / Wrestling</span></div>
+        <div class="fc-slot"><span class="fc-time">20:00<small class="fc-fin"> – 21:30</small></span><span class="fc-dash"></span><span class="fc-disc" data-i18n="sch.disc3">MMA / Jiu-jitsu / Wrestling</span></div>
       </article>
     </div>
 
@@ -1246,7 +1230,8 @@
 <!-- Versión fija: el CDN la sirve con caché larga y sin redirecciones -->
 <script src="https://cdn.jsdelivr.net/npm/animejs@4.1.4/lib/anime.iife.min.js"></script>
 <script src="assets/js/bfc-api.js?v=1"></script>
-<script src="assets/js/i18n.js?v=18"></script>
+<script src="assets/js/i18n.js?v=19"></script>
+<script src="assets/js/horarios.js?v=1" defer></script>
 <script src="assets/js/main.js?v=10"></script>
 <script src="assets/js/leads.js?v=4"></script>
 <script src="assets/js/reviews.js?v=7"></script>

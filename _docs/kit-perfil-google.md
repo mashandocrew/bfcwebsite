@@ -28,7 +28,14 @@ Completar con las capturas de **Perfil → Rendimiento** (últimos 6 meses) ante
 - **Sitio web:** `https://bonatifightclub.com.ar/`
 - **Teléfono principal:** +54 9 261 571-0531 (Walter, único número de contacto). Activar **chat por WhatsApp** si el panel lo ofrece.
 - **Dirección:** Balcarce 230, Godoy Cruz, Mendoza. **Revisar el pin**: la web tiene dos coordenadas que difieren en 669 m (ver auditoría). Ubicar el pin exactamente en la puerta y usar esas coordenadas en la web.
-- **Horario** (igual al de la web): lunes a viernes 08:30–11:00 y 15:00–21:30; lunes, martes y jueves también 22:00–23:00 [CONFIRMAR horario de Tapa Team y si abren sábados].
+- **Horario** (igual a la web y a BFC ID desde 2026-12-04; se carga así en el panel):
+  - Lunes: 08:30–11:30 y 15:00–23:00
+  - Martes: 08:30–11:30 y 15:00–23:00
+  - Miércoles: 08:30–11:30 y 15:00–22:00
+  - Jueves: 08:30–11:30 y 15:00–23:00
+  - Viernes: 08:30–11:30 y 15:00–22:00
+  - Sábado y domingo: cerrado
+  - Sale de los turnos de clase (K1 / Muay Thai y MMA / Jiu-jitsu / Wrestling). Si el gimnasio de uso libre abre en otros horarios o los sábados, hay que sumarlo acá, en la web y en BFC ID [CONFIRMAR con Walter].
 - **Servicios**, cada uno con descripción y link:
 
 | Servicio | Descripción (máx. 300 caracteres) | Link |

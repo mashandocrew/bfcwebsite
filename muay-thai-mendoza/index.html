@@ -142,7 +142,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/main.css?v=17" />
+<link rel="stylesheet" href="../assets/css/main.css?v=18" />
 <link rel="stylesheet" href="../assets/css/icons.css?v=1" />
 <style>
   .lp-hero { padding: calc(var(--nav-h) + 4rem) 0 3rem; background: linear-gradient(180deg, #0A0A0A 0%, #121212 100%); }
@@ -257,27 +257,27 @@
     <section class="lp-block" id="horarios">
       <h2>Horarios</h2>
       <p>De lunes a viernes, en Balcarce 230, Godoy Cruz.</p>
-      <div class="schedule-grid lp-schedule">
+      <div class="schedule-grid lp-schedule" data-horarios data-horarios-disciplinas="k1_muay_thai">
         <article class="fight-card">
           <header class="fight-card-head">
             <div><div class="fc-coach">Walter Bonati</div></div>
             <div class="fc-days">LUN · MAR · MIÉ · JUE · VIE</div>
           </header>
-          <div class="fc-slot"><span class="fc-time">08:30</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
-          <div class="fc-slot"><span class="fc-time">15:00</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
-          <div class="fc-slot"><span class="fc-time">17:30</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
-          <div class="fc-slot"><span class="fc-time">19:00</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
-          <div class="fc-slot"><span class="fc-time">20:30</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">08:30<small class="fc-fin"> – 10:00</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">15:00<small class="fc-fin"> – 16:30</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">17:30<small class="fc-fin"> – 19:00</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">19:00<small class="fc-fin"> – 20:30</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">20:30<small class="fc-fin"> – 22:00</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
         </article>
         <article class="fight-card">
           <header class="fight-card-head">
             <div><div class="fc-coach">Gastón Silva</div></div>
             <div class="fc-days">LUN · MAR · MIÉ · JUE · VIE</div>
           </header>
-          <div class="fc-slot"><span class="fc-time">10:00</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
-          <div class="fc-slot"><span class="fc-time">16:30</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">10:00<small class="fc-fin"> – 11:30</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">16:30<small class="fc-fin"> – 17:30</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
           <div class="fc-slot-sep"><span>LUN · MAR · JUE</span></div>
-          <div class="fc-slot"><span class="fc-time">22:00</span><span class="fc-dash"></span><span class="fc-disc">K1 / Muay Thai</span></div>
+          <div class="fc-slot"><span class="fc-time">22:00<small class="fc-fin"> – 23:00</small></span><span class="fc-dash"></span><span class="fc-disc">Kick / K1 / Muay Thai</span></div>
         </article>
         
       </div>
@@ -385,6 +385,7 @@
 </footer>
 
 <script src="../assets/js/main.js?v=10"></script>
+<script src="../assets/js/horarios.js?v=1" defer></script>
 <script src="../assets/js/tracking.js?v=5"></script>
 </body>
 </html>
