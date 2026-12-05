@@ -35,7 +35,7 @@ Completar con las capturas de **Perfil → Rendimiento** (últimos 6 meses) ante
   - Jueves: 08:30–11:30 y 15:00–23:00
   - Viernes: 08:30–11:30 y 15:00–22:00
   - Sábado y domingo: cerrado
-  - Sale de los turnos de clase (K1 / Muay Thai y MMA / Jiu-jitsu / Wrestling). Si el gimnasio de uso libre abre en otros horarios o los sábados, hay que sumarlo acá, en la web y en BFC ID [CONFIRMAR con Walter].
+  - Confirmado por Joaquín (2026-12-05). Sale de los turnos de clase (K1 / Muay Thai y MMA / Jiu-jitsu / Wrestling), que vienen de BFC ID.
 - **Servicios**, cada uno con descripción y link:
 
 | Servicio | Descripción (máx. 300 caracteres) | Link |
