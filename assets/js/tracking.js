@@ -1,7 +1,7 @@
 /* =====================================================
    BFC — Eventos de conversión para GA4
    Mide clics a WhatsApp, Instagram, Google Maps y BFC ID en todo el sitio.
-   Delegado en document: también cubre links que agrega JS (tienda, formularios).
+   Delegado en document: también cubre links que agrega JS (formularios).
    ===================================================== */
 (function () {
   'use strict';

@@ -295,40 +295,6 @@ img{max-width:100%;display:block}
 .review-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 .review-actions button{padding:.4rem .875rem;border-radius:5px;font-size:.8rem;font-weight:600}
 
-/* ── TAB TIENDA ── */
-.category-pills{
-  display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem;
-  scrollbar-width:none;margin-bottom:1.5rem;
-}
-.category-pills::-webkit-scrollbar{display:none}
-
-.product-list{display:flex;flex-direction:column;gap:.75rem}
-.product-row{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:8px;padding:.875rem 1rem;
-  display:flex;align-items:center;gap:.875rem;
-  animation:fadeInUp .4s ease both;
-}
-.product-thumb-wrap{width:48px;height:48px;flex-shrink:0;border-radius:6px;overflow:hidden;background:var(--surface)}
-.product-thumb{width:100%;height:100%;object-fit:cover}
-.product-thumb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
-.product-info{flex:1;min-width:0}
-.product-name{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.product-cat{font-size:.75rem;color:var(--dim)}
-.product-price{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.05em;color:var(--gold);white-space:nowrap}
-.product-avail{display:inline-flex;align-items:center;gap:.25rem;font-size:.75rem;font-weight:600;padding:.15rem .5rem;border-radius:4px;white-space:nowrap}
-.avail-yes{background:rgba(34,197,94,.15);color:var(--green)}
-.avail-no{background:rgba(255,255,255,.06);color:var(--dim)}
-.prod-actions{display:flex;gap:.5rem;flex-shrink:0}
-.prod-actions button{padding:.4rem .65rem;border-radius:5px;font-size:.8rem}
-
-.export-hint{
-  margin-top:1.5rem;padding:1rem;
-  background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.2);
-  border-radius:8px;font-size:.825rem;color:rgba(212,160,23,.9);line-height:1.5;
-}
-.export-hint strong{display:block;margin-bottom:.25rem}
-
 /* ── MODAL ── */
 .modal-overlay{
   position:fixed;inset:0;z-index:200;
@@ -395,8 +361,6 @@ img{max-width:100%;display:block}
 .toggle input:checked+.toggle-slider{background:var(--red)}
 .toggle input:checked+.toggle-slider::before{transform:translateX(20px)}
 
-.img-preview{width:100%;height:120px;object-fit:cover;border-radius:6px;margin-top:.5rem;display:none}
-.img-preview.show{display:block}
 
 .modal-footer{
   display:flex;gap:.75rem;justify-content:flex-end;
@@ -464,7 +428,6 @@ img{max-width:100%;display:block}
   .tab-btn{font-size:.78rem;min-width:80px}
   .modal-overlay{padding:0;align-items:flex-end}
   .modal-box{border-radius:16px 16px 0 0;max-height:95vh}
-  .product-price{display:none}
   .section-header{flex-direction:column;align-items:flex-start}
 }
 @media(min-width:769px) and (max-width:1024px){
@@ -473,8 +436,6 @@ img{max-width:100%;display:block}
 @media(max-width:480px){
   .tab-pane{padding:1rem .875rem}
   #toastContainer{right:1rem;bottom:1rem}
-  .product-row{flex-wrap:wrap}
-  .prod-actions{width:100%;justify-content:flex-end}
 }
 </style>
 </head>
@@ -515,9 +476,6 @@ img{max-width:100%;display:block}
     </button>
     <button class="tab-btn" data-tab="reviews">
       ⭐ RESEÑAS <span class="badge zero" id="badgeReviews">0</span>
-    </button>
-    <button class="tab-btn" data-tab="store">
-      🛍️ TIENDA <span class="badge zero" id="badgeStore">0</span>
     </button>
   </nav>
 
@@ -608,85 +566,7 @@ create policy if not exists "delete_reviews" on public.site_reviews
       <div id="reviewsContent"><div class="spinner-wrap"><div class="spinner"></div></div></div>
     </section>
 
-    <!-- TIENDA -->
-    <section class="tab-pane" id="tabStore">
-      <div class="section-header">
-        <h2 class="section-title">GESTIÓN DE TIENDA</h2>
-        <button class="btn-primary" onclick="openProductModal()">+ AGREGAR PRODUCTO</button>
-      </div>
-      <div class="category-pills" id="categoryPills"></div>
-      <div id="storeContent"><div class="spinner-wrap"><div class="spinner"></div></div></div>
-      <div class="export-hint" id="exportHint" style="display:none">
-        <strong>⚠️ Sitio estático en GitHub Pages</strong>
-        Los cambios no se guardan automáticamente. Descargá el JSON y subilo a <code>admin/products.json</code> en GitHub.<br><br>
-        <button class="btn-primary" onclick="exportJSON()" style="margin-top:.25rem">⬇ EXPORTAR products.json</button>
-      </div>
-    </section>
-
   </main>
-</div>
-
-<!-- ═══════ MODAL PRODUCTO ═══════ -->
-<div class="modal-overlay" id="productModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 class="modal-title" id="modalTitle">AGREGAR PRODUCTO</h3>
-      <button class="modal-close-btn" onclick="closeProductModal()">✕</button>
-    </div>
-    <form id="productForm" onsubmit="return false">
-      <div class="form-group">
-        <label class="form-label">Nombre *</label>
-        <input type="text" class="form-input" id="fName" placeholder="Ej: Short BFC Competition" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Categoría *</label>
-        <select class="form-select" id="fCat"></select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Precio en ARS *</label>
-        <input type="number" class="form-input" id="fPrice" placeholder="15000" min="0" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Descripción</label>
-        <textarea class="form-textarea" id="fDesc" placeholder="Descripción del producto..."></textarea>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Talles disponibles</label>
-        <div class="sizes-grid">
-          <input type="checkbox" class="size-check" id="sXS" value="XS"><label class="size-label" for="sXS">XS</label>
-          <input type="checkbox" class="size-check" id="sS"  value="S" ><label class="size-label" for="sS">S</label>
-          <input type="checkbox" class="size-check" id="sM"  value="M" ><label class="size-label" for="sM">M</label>
-          <input type="checkbox" class="size-check" id="sL"  value="L" ><label class="size-label" for="sL">L</label>
-          <input type="checkbox" class="size-check" id="sXL" value="XL"><label class="size-label" for="sXL">XL</label>
-          <input type="checkbox" class="size-check" id="sXXL" value="XXL"><label class="size-label" for="sXXL">XXL</label>
-        </div>
-        <input type="text" class="form-input" id="fSizesCustom" placeholder="Talles extra: 10oz, 12oz, Único…" style="margin-top:.5rem;font-size:.875rem">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Disponible</label>
-        <div class="toggle-wrap">
-          <label class="toggle">
-            <input type="checkbox" id="fAvailable" checked>
-            <span class="toggle-slider"></span>
-          </label>
-          <span id="availLabel">Activo</span>
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">URL de imagen (opcional)</label>
-        <input type="url" class="form-input" id="fImage" placeholder="https://..." oninput="previewImage(this.value)">
-        <img class="img-preview" id="imgPreview" alt="Preview">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Badge (opcional)</label>
-        <input type="text" class="form-input" id="fBadge" placeholder="Ej: NUEVO, BEST SELLER">
-      </div>
-    </form>
-    <div class="modal-footer">
-      <button class="btn-ghost" onclick="closeProductModal()">CANCELAR</button>
-      <button class="btn-primary" onclick="saveProduct()">GUARDAR</button>
-    </div>
-  </div>
 </div>
 
 <!-- ═══════ MODAL GALERÍA ═══════ -->
@@ -731,10 +611,6 @@ const HASH = btoa('BFC2025admin')
 let sb = null
 let allReviews = []
 let reviewFilter = 'all'
-let productsData = null
-let storeFilter = 'all'
-let editingProductId = null
-let productsModified = false
 let adminGalleryData = []
 let galleryEditId = null
 let adminSelectedFile = null
@@ -772,7 +648,6 @@ function showDashboard() {
   loadAdminGallery()
   initDropzone()
   loadReviews()
-  loadProducts()
 }
 
 /* ── TABS ── */
@@ -780,7 +655,7 @@ function showTab(tab) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'))
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'))
   document.querySelector(`[data-tab="${tab}"]`).classList.add('active')
-  const idMap = { gallery: 'tabGallery', reviews: 'tabReviews', store: 'tabStore' }
+  const idMap = { gallery: 'tabGallery', reviews: 'tabReviews' }
   const id = idMap[tab] || ('tab' + tab.charAt(0).toUpperCase() + tab.slice(1))
   document.getElementById(id).classList.add('active')
 }
@@ -1108,201 +983,6 @@ async function deleteReview(id) {
   } catch (e) { showToast('✗ Error: ' + e.message, 'error') }
 }
 
-/* ══════════════════════════════════
-   TIENDA
-══════════════════════════════════ */
-async function loadProducts() {
-  try {
-    const resp = await fetch('./products.json')
-    if (!resp.ok) throw new Error('HTTP ' + resp.status)
-    productsData = await resp.json()
-  } catch {
-    productsData = { currency: 'ARS', whatsapp: '5492615710531', categories: [], products: [] }
-  }
-  const badge = document.getElementById('badgeStore')
-  badge.textContent = productsData.products.length
-  badge.className = `badge${productsData.products.length === 0 ? ' zero' : ''}`
-  renderCategoryPills()
-  renderProducts()
-  if (!productsModified) document.getElementById('exportHint').style.display = 'none'
-}
-
-function renderCategoryPills() {
-  const cats = productsData.categories || []
-  const all = [{ id: 'all', name: { es: 'Todos' } }, ...cats]
-  document.getElementById('categoryPills').innerHTML = all.map(c => {
-    const name = typeof c.name === 'object' ? c.name.es : c.name
-    return `<button class="pill${c.id === storeFilter ? ' active' : ''}" onclick="setStoreFilter('${c.id}',this)">${name}</button>`
-  }).join('')
-}
-
-function setStoreFilter(cat, el) {
-  storeFilter = cat
-  document.querySelectorAll('#categoryPills .pill').forEach(p => p.classList.remove('active'))
-  el.classList.add('active')
-  renderProducts()
-}
-
-function getCatName(catId) {
-  const cat = (productsData.categories || []).find(c => c.id === catId)
-  if (!cat) return catId
-  return typeof cat.name === 'object' ? cat.name.es : cat.name
-}
-
-function renderProducts() {
-  if (!productsData) return
-  let products = productsData.products || []
-  if (storeFilter !== 'all') products = products.filter(p => p.category === storeFilter)
-
-  const el = document.getElementById('storeContent')
-  if (products.length === 0) {
-    el.innerHTML = `<div class="empty-state"><div class="empty-icon">🛍️</div><p class="empty-title">No hay productos</p><p class="empty-sub">Agregá el primero o cambiá el filtro.</p></div>`
-    return
-  }
-
-  el.innerHTML = `<div class="product-list">${products.map((p, i) => productRow(p, i)).join('')}</div>`
-}
-
-function productRow(p, i) {
-  const imgUrl = p.images && p.images.length ? p.images[0] : ''
-  const thumb = imgUrl
-    ? `<img class="product-thumb" src="${escHtml(imgUrl)}" alt="${escHtml(p.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\"product-thumb-ph\\">🥊</div>'">`
-    : `<div class="product-thumb-ph">🥊</div>`
-  const price = p.price > 0 ? `$${p.price.toLocaleString('es-AR')} ARS` : 'A confirmar'
-  const avail = p.available !== false
-    ? `<span class="product-avail avail-yes">● Activo</span>`
-    : `<span class="product-avail avail-no">● Inactivo</span>`
-  const badgeHtml = p.badge ? `<span style="font-size:.65rem;background:var(--red);color:white;padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:middle">${escHtml(p.badge)}</span>` : ''
-
-  return `
-    <div class="product-row" style="--i:${i}">
-      <div class="product-thumb-wrap">${thumb}</div>
-      <div class="product-info">
-        <div class="product-name">${escHtml(p.name)}${badgeHtml}</div>
-        <div class="product-cat">${getCatName(p.category)}</div>
-      </div>
-      <div class="product-price">${price}</div>
-      ${avail}
-      <div class="prod-actions">
-        <button class="btn-ghost" onclick="openProductModal('${escHtml(p.id)}')">✏ EDITAR</button>
-        <button class="btn-red" onclick="deleteProduct('${escHtml(p.id)}')">🗑</button>
-      </div>
-    </div>`
-}
-
-function openProductModal(productId) {
-  editingProductId = productId || null
-  const modal = document.getElementById('productModal')
-  const cats = productsData.categories || []
-
-  document.getElementById('fCat').innerHTML = cats.map(c => {
-    const name = typeof c.name === 'object' ? c.name.es : c.name
-    return `<option value="${c.id}">${name}</option>`
-  }).join('')
-
-  if (productId) {
-    const p = productsData.products.find(x => x.id === productId)
-    if (!p) return
-    document.getElementById('modalTitle').textContent = 'EDITAR PRODUCTO'
-    document.getElementById('fName').value = p.name || ''
-    document.getElementById('fCat').value = p.category || ''
-    document.getElementById('fPrice').value = p.price || 0
-    document.getElementById('fDesc').value = p.description || ''
-    document.getElementById('fAvailable').checked = p.available !== false
-    document.getElementById('availLabel').textContent = p.available !== false ? 'Activo' : 'Inactivo'
-    document.getElementById('fBadge').value = p.badge || ''
-
-    const stdSizes = ['XS','S','M','L','XL','XXL']
-    const pSizes = p.sizes || []
-    stdSizes.forEach(s => { const cb = document.getElementById('s' + s); if (cb) cb.checked = pSizes.includes(s) })
-    document.getElementById('fSizesCustom').value = pSizes.filter(s => !stdSizes.includes(s)).join(', ')
-
-    const imgUrl = p.images && p.images[0] ? p.images[0] : ''
-    document.getElementById('fImage').value = imgUrl
-    previewImage(imgUrl)
-  } else {
-    document.getElementById('modalTitle').textContent = 'AGREGAR PRODUCTO'
-    document.getElementById('productForm').reset()
-    document.getElementById('fAvailable').checked = true
-    document.getElementById('availLabel').textContent = 'Activo'
-    ;['XS','S','M','L','XL','XXL'].forEach(s => { const cb = document.getElementById('s' + s); if (cb) cb.checked = false })
-    document.getElementById('imgPreview').classList.remove('show')
-  }
-
-  modal.classList.add('open')
-}
-
-function closeProductModal() {
-  document.getElementById('productModal').classList.remove('open')
-  editingProductId = null
-}
-
-async function saveProduct() {
-  const name = document.getElementById('fName').value.trim()
-  const cat = document.getElementById('fCat').value
-  if (!name) { showToast('✗ El nombre es obligatorio', 'error'); return }
-
-  const stdSizes = ['XS','S','M','L','XL','XXL']
-  const checked = stdSizes.filter(s => document.getElementById('s' + s).checked)
-  const customRaw = document.getElementById('fSizesCustom').value
-  const custom = customRaw ? customRaw.split(',').map(s => s.trim()).filter(Boolean) : []
-  const sizes = [...checked, ...custom]
-
-  const imgUrl = document.getElementById('fImage').value.trim()
-
-  const payload = {
-    name,
-    category: cat,
-    price: parseFloat(document.getElementById('fPrice').value) || 0,
-    description: document.getElementById('fDesc').value.trim(),
-    sizes: sizes.length ? sizes : ['Único'],
-    available: document.getElementById('fAvailable').checked,
-    images: imgUrl ? [imgUrl] : [],
-    badge: document.getElementById('fBadge').value.trim()
-  }
-
-  if (editingProductId) {
-    const idx = productsData.products.findIndex(p => p.id === editingProductId)
-    if (idx !== -1) productsData.products[idx] = { ...productsData.products[idx], ...payload }
-  } else {
-    payload.id = `bfc-${cat}-${Date.now()}`
-    productsData.products.push(payload)
-  }
-
-  const badge = document.getElementById('badgeStore')
-  badge.textContent = productsData.products.length
-  badge.className = `badge${productsData.products.length === 0 ? ' zero' : ''}`
-  productsModified = true
-  document.getElementById('exportHint').style.display = 'block'
-  renderCategoryPills()
-  renderProducts()
-  closeProductModal()
-  showToast('✓ Producto guardado — exportá el JSON para guardar los cambios')
-}
-
-async function deleteProduct(id) {
-  if (!confirm('¿Eliminar este producto?')) return
-  productsData.products = productsData.products.filter(p => p.id !== id)
-  const badge = document.getElementById('badgeStore')
-  badge.textContent = productsData.products.length
-  badge.className = `badge${productsData.products.length === 0 ? ' zero' : ''}`
-  productsModified = true
-  document.getElementById('exportHint').style.display = 'block'
-  renderCategoryPills()
-  renderProducts()
-  showToast('✓ Producto eliminado — exportá el JSON para guardar los cambios')
-}
-
-function exportJSON() {
-  const json = JSON.stringify(productsData, null, 2)
-  const blob = new Blob([json], { type: 'application/json' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url; a.download = 'products.json'; a.click()
-  URL.revokeObjectURL(url)
-  showToast('✓ JSON descargado. Subilo a admin/products.json en GitHub')
-}
-
 /* ── UTILS ── */
 function fmtDate(str) {
   if (!str) return ''
@@ -1318,17 +998,6 @@ function escHtml(s) {
 
 function escUrl(s) {
   return String(s).replace(/'/g,'%27')
-}
-
-function previewImage(url) {
-  const img = document.getElementById('imgPreview')
-  if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
-    img.src = url
-    img.classList.add('show')
-    img.onerror = () => img.classList.remove('show')
-  } else {
-    img.classList.remove('show')
-  }
 }
 
 function showToast(msg, type = 'success') {
@@ -1351,14 +1020,8 @@ document.getElementById('eyeBtn').addEventListener('click', () => {
   inp.type = inp.type === 'password' ? 'text' : 'password'
 })
 document.getElementById('logoutBtn').addEventListener('click', logout)
-document.getElementById('fAvailable').addEventListener('change', function() {
-  document.getElementById('availLabel').textContent = this.checked ? 'Activo' : 'Inactivo'
-})
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => showTab(btn.dataset.tab))
-})
-document.getElementById('productModal').addEventListener('click', e => {
-  if (e.target === document.getElementById('productModal')) closeProductModal()
 })
 document.getElementById('galleryEditModal').addEventListener('click', function(e) {
   if (e.target === document.getElementById('galleryEditModal')) closeGalleryEdit()
@@ -1372,7 +1035,6 @@ document.addEventListener('touchend', e => {
     const active = document.querySelector('.tab-btn.active')?.dataset.tab
     if (active === 'gallery') loadAdminGallery()
     else if (active === 'reviews') loadReviews()
-    else if (active === 'store') loadProducts()
   }
 }, { passive: true })
 
