@@ -22,9 +22,9 @@ echo -e "${NC}"
 
 # --- Required dirs ---
 REQUIRED_DIRS=(
-  "assets/css" "assets/js" "assets/images" "assets/images/merch"
+  "assets/css" "assets/js" "assets/images"
   "assets/images/gallery" "assets/videos"
-  "en" "pt" "store" "tapa-team" "admin"
+  "en" "pt" "tapa-team" "admin" "prueba"
 )
 missing=0
 echo -e "${BONE}▸ Verificando estructura…${NC}"
@@ -41,10 +41,9 @@ done
 REQUIRED_FILES=(
   "index.html"
   "en/index.html" "pt/index.html"
-  "store/index.html" "tapa-team/index.html"
-  "admin/products.json"
-  "assets/css/main.css" "assets/css/animations.css" "assets/css/store.css"
-  "assets/js/i18n.js" "assets/js/main.js" "assets/js/store.js"
+  "tapa-team/index.html" "prueba/index.html"
+  "assets/css/main.css" "assets/css/animations.css"
+  "assets/js/i18n.js" "assets/js/main.js" "assets/js/tracking.js"
   "assets/images/logo.svg"
   "assets/videos/video-Hero.mp4"
 )
@@ -66,26 +65,6 @@ echo -e "${GOLD}▸ Pendientes de cargar (contenido real):${NC}"
 echo ""
 
 count_ph=0
-
-# Check merch folder
-if [ -d "assets/images/merch" ]; then
-  merch_count=$(find assets/images/merch -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.webp" \) 2>/dev/null | wc -l)
-  if [ "$merch_count" -eq 0 ]; then
-    echo -e "  ${GOLD}📷${NC} assets/images/merch/  → sin fotos de productos"
-    count_ph=$((count_ph+1))
-  else
-    echo -e "  ${GRN}✓${NC} assets/images/merch/ tiene $merch_count fotos"
-  fi
-fi
-
-# Check products.json for price=0
-if [ -f "admin/products.json" ]; then
-  zero_prices=$(grep -c '"price": 0' admin/products.json 2>/dev/null || echo 0)
-  if [ "$zero_prices" -gt 0 ]; then
-    echo -e "  ${GOLD}💵${NC} admin/products.json  → $zero_prices productos sin precio (price=0)"
-    count_ph=$((count_ph+1))
-  fi
-fi
 
 # Check logo
 if [ -f "assets/images/logo.svg" ]; then

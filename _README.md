@@ -2,7 +2,7 @@
 
 Sitio oficial de **Bonati Fight Club**, academia de K1, Muay Thai, MMA y Wrestling en Godoy Cruz, Mendoza, Argentina.
 
-HTML/CSS/JS puro · Cero build · Multi-idioma ES/EN/PT · Tienda dinámica via JSON.
+HTML/CSS/JS puro · Cero build · Multi-idioma ES/EN/PT. Sin tienda: se sacó en diciembre de 2026.
 
 ---
 
@@ -13,16 +13,14 @@ bfc-website/
 ├── index.html            Landing principal (ES default)
 ├── en/index.html         Redirect → setea idioma EN
 ├── pt/index.html         Redirect → setea idioma PT
-├── store/index.html      Tienda oficial BFC Merch
 ├── tapa-team/index.html  Sección MMA & Wrestling
-├── admin/products.json   Datos de productos (editable a mano)
+├── prueba/index.html     QR de recepción → clase de prueba en BFC ID (noindex)
 └── assets/
-    ├── css/  (main.css, animations.css, store.css)
-    ├── js/   (i18n.js, main.js, store.js)
+    ├── css/  (main.css, animations.css, icons.css)
+    ├── js/   (i18n.js, main.js, tracking.js, …)
     ├── images/
     │   ├── logo.svg      ← SVG del logo
     │   ├── gaston-hero.jpg, walter-gaston.jpg, …
-    │   ├── merch/        ← Fotos de productos
     │   └── gallery/      ← Torneos y fotos extra
     └── videos/
         ├── video-Hero.mp4       ← Video del hero (loop de ~19 s, rotado 90°)
@@ -35,8 +33,7 @@ bfc-website/
 ## Abrir en local
 
 ### Opción A — doble click
-Abrí `index.html` directamente en el navegador.
-⚠️ La **tienda** fallará porque `fetch('products.json')` requiere un servidor HTTP. Para la tienda, usá la Opción B.
+Abrí `index.html` directamente en el navegador. Lo que carga datos (galería, reseñas, horarios) anda mejor con la Opción B.
 
 ### Opción B — servidor local (recomendado)
 ```bash
@@ -78,24 +75,6 @@ cp /ruta/foto.jpg assets/images/tapa-team.jpg
 # galería
 cp /ruta/foto.jpg assets/images/gallery/torneo-1.jpg
 ```
-
-### 4. Productos de la tienda
-Editá **`admin/products.json`**. Estructura:
-```json
-{
-  "id": "bfc-short-001",
-  "name": "Short BFC Competition",
-  "category": "shorts",
-  "price": 25000,          // 0 = "Consultar precio"
-  "images": ["../assets/images/merch/short-001.jpg"],
-  "description": "...",
-  "sizes": ["S","M","L","XL"],
-  "badge": "NUEVO",        // o "" vacío
-  "available": true
-}
-```
-
-Fotos de productos en `assets/images/merch/<id>.jpg`. Si no existe la foto, se muestra un placeholder "📷 CARGAR".
 
 ---
 
@@ -143,8 +122,6 @@ npx vercel
 
 - [ ] Reemplazar `logo.svg` por el logo oficial vectorizado
 - [ ] Verificar rotación del video hero (si se ve invertido, cambiar `-90deg` → `90deg`)
-- [ ] Cargar fotos de productos en `assets/images/merch/`
-- [ ] Completar precios en `admin/products.json` (campo `price`)
 - [ ] Verificar URLs de Instagram de Walter y Tonga
 - [ ] Revisar dirección exacta en el mapa de Google (Balcarce 230)
 - [ ] Probar desde mobile: navbar, idioma, video hero, WhatsApp links

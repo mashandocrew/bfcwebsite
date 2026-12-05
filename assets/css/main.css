@@ -1674,7 +1674,7 @@ h1, h2, h3, h4, h5 { font-family: var(--ff-display); line-height: 1; letter-spac
 @media (max-width: 1519px) {
   .nav-socios { display: none; }
 }
-@media (max-width: 1399px) and (min-width: 1025px) {
+@media (max-width: 1399px) and (min-width: 1161px) {
   .nav .btn.nav-trial { display: none; }
 }
 @media (max-width: 979px) {
@@ -1683,6 +1683,18 @@ h1, h2, h3, h4, h5 { font-family: var(--ff-display); line-height: 1; letter-spac
 
 @media (max-width: 1100px) {
   .nav-inner { gap: 1.25rem; }
+}
+
+/* La barra completa (marca + accesos + idioma + CTA) no entra por debajo de 1160 px:
+   los accesos rápidos pasan al menú, igual que en tablet. */
+@media (max-width: 1160px) {
+  .nav-quick { display: none; }
+  .nav-right { margin-left: auto; }
+}
+
+/* Entre 641 y 760 px la marca con texto + idioma + CTA tampoco entra: queda solo el logo. */
+@media (max-width: 760px) {
+  .nav-brand .brand-text { display: none; }
 }
 
 @media (max-width: 1024px) {
