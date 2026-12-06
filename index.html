@@ -480,6 +480,10 @@
            poster="assets/videos/video-Hero-poster.webp"
            data-src="assets/videos/video-Hero.mp4?v=5"
            data-src-lite="assets/videos/video-Hero-lite.mp4?v=1"
+           data-src-av1="assets/videos/video-Hero.av1.mp4?v=1"
+           data-src-lite-av1="assets/videos/video-Hero-lite.av1.mp4?v=1"
+           data-src-vp9="assets/videos/video-Hero.webm?v=1"
+           data-src-lite-vp9="assets/videos/video-Hero-lite.webm?v=1"
            disablepictureinpicture disableremoteplayback>
     </video>
     <script>
@@ -492,7 +496,11 @@
       if (still) return;
       var lite = c.effectiveType === '3g' || (c.downlink && c.downlink < 2) ||
                  (navigator.deviceMemory && navigator.deviceMemory <= 2);
-      v.src = v.getAttribute(lite ? 'data-src-lite' : 'data-src');
+      // AV1 si el equipo lo decodifica, después VP9 y por último H.264 (anda en todos lados).
+      var fmt = v.canPlayType('video/mp4; codecs="av01.0.05M.08"') === 'probably' ? '-av1' :
+                v.canPlayType('video/webm; codecs="vp9"') === 'probably' ? '-vp9' : '';
+      var base = lite ? 'data-src-lite' : 'data-src';
+      v.src = v.getAttribute(base + fmt) || v.getAttribute(base);
     })();
     </script>
   </div>
