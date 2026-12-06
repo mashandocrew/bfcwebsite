@@ -8,3 +8,13 @@
   - `cartel-qr-prueba-a5.pdf` / `.png`: cartel A5 para imprimir.
   - `cartel-qr-prueba-a5.html`: fuente del cartel (se exporta a PDF con Chromium, tamaño 148 × 210 mm).
 - Generado el 2026-12-05 con segno. Lectura comprobada por software en PNG y PDF; falta probarlo impreso con un iPhone y un Android.
+
+## Versión A4 (cartel de la recepción)
+
+- `cartel-qr-prueba-a4.html`: fuente del cartel A4 (210 × 297 mm). Mismos textos, colores y jerarquía que el A5. El QR es el mismo SVG del A5 (no se regeneró): mide 125 mm de lado, con el margen de 4 módulos incluido.
+- `cartel-qr-prueba-a4.pdf`: exportado con Chromium (Playwright), tamaño A4, una página. Es el archivo para imprimir.
+- `cartel-qr-prueba-a4.png`: captura con deviceScaleFactor 2 (1588 × 2246 px). Sirve para ver el diseño; para imprimir, usar el PDF.
+- Lectura comprobada con OpenCV: el PNG y el PDF rasterizado a 300 dpi leen `https://bonatifightclub.com.ar/prueba/` exacto, también reducidos al 25 %.
+- Exportar de nuevo: abrir el HTML en Chromium con tamaño de página A4 y márgenes en 0 (o con `prefer_css_page_size`).
+- Márgenes: los textos quedan a 18 mm de los bordes laterales. La franja roja de arriba va hasta el borde: si la impresora no imprime hasta el borde, se ve una línea blanca arriba.
+- Falta probarlo impreso con un iPhone y un Android, a distancia de mostrador.
