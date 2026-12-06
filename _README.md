@@ -110,6 +110,13 @@ npx vercel
 
 ---
 
+## Caché de Cloudflare (assets/)
+
+Desde el 2026-12-06 hay una Cache Rule en Cloudflare: todo lo que está bajo `/assets/` se guarda **1 año** en Cloudflare y en el navegador. El HTML no entra (sigue con 10 minutos).
+
+- Si cambiás un CSS o JS, subí el `?v=` donde se incluye (como hasta ahora).
+- Si cambiás una imagen o un video, usá **un nombre de archivo nuevo** o agregá `?v=` en el HTML. Si reemplazás el archivo con el mismo nombre, la gente puede seguir viendo el viejo hasta un año: en ese caso hay que hacer *Purge* de esa URL en Cloudflare (Caching → Configuration → Custom Purge).
+
 ## Contactos operativos
 
 - **WhatsApp** (Walter, único número de contacto): +54 9 261 571-0531
