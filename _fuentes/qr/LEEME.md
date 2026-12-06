@@ -18,3 +18,17 @@
 - Exportar de nuevo: abrir el HTML en Chromium con tamaño de página A4 y márgenes en 0 (o con `prefer_css_page_size`).
 - Márgenes: los textos quedan a 18 mm de los bordes laterales. La franja roja de arriba va hasta el borde: si la impresora no imprime hasta el borde, se ve una línea blanca arriba.
 - Falta probarlo impreso con un iPhone y un Android, a distancia de mostrador.
+
+## Variantes A4 con escudo (sin sangrado)
+
+Tres PDF en A4 sin sangrado, con el escudo de BFC (`bfc-escudo-hd-transparente.png`). Mismos textos y mismo QR que la versión A4 de arriba. El escudo tiene tamaños distintos entre sí y distintos al cartel de reseñas (que lleva el escudo a unos 65 mm de alto en A4).
+
+| Archivo | Colores | Escudo |
+|---|---|---|
+| `cartel-qr-prueba-a4-v1-escudo-chico.pdf` | Hueso, dorado, rojo y negro | Chico, 22 mm de alto, arriba del título |
+| `cartel-qr-prueba-a4-v2-escudo-rojo.pdf` | Fondo rojo, texto hueso, banda negra con dorado | Mediano, 34 mm de alto, arriba del título |
+| `cartel-qr-prueba-a4-v3-escudo-fondo.pdf` | Fondo dorado, negro y rojo | Gigante de fondo, 232 mm de alto, al 13 % de opacidad |
+
+- Fuentes: `cartel-qr-prueba-a4-v1-escudo-chico.html`, `…-v2-escudo-rojo.html`, `…-v3-escudo-fondo.html`.
+- QR de 120 mm en las tres, con el mismo SVG del A5. Lectura comprobada en PDF rasterizado a 300 dpi, y también al 25 %: `https://bonatifightclub.com.ar/prueba/`.
+- Medidas comprobadas en el navegador: el pie queda dentro de la hoja en las tres.
