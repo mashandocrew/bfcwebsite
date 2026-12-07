@@ -14,7 +14,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-04MT2XNK8L');
+  // Solo mide en produccion: localhost y vistas previas no envian datos a GA4
+  if (/(^|\.)bonatifightclub\.com\.ar$/.test(location.hostname)) gtag('config', 'G-04MT2XNK8L');
   (function () {
     var destino = 'https://socios.bonatifightclub.com.ar/prueba?utm_source=qr&utm_medium=recepcion&utm_campaign=bfcid';
     var hecho = false;
