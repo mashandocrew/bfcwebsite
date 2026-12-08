@@ -484,11 +484,11 @@ img{max-width:100%;display:block}
     <!-- GALERÍA -->
     <section class="tab-pane active" id="tabGallery">
       <div class="section-header">
-        <h2 class="section-title" style="color:var(--gold)">GESTIÓN DE GALERÍA</h2>
+        <h2 class="section-title" style="color:var(--gold)">GALERÍA (FOTOS VIEJAS)</h2>
         <a href="../index.html#galeria" target="_blank" class="btn-ghost">Ver galería en el sitio ↗</a>
       </div>
       <div class="gallery-info-banner" style="border-left-color:#4ade80">
-        ✅ Los cambios se guardan automáticamente en Supabase y se reflejan en el sitio al instante.
+        Solo lectura. Las fotos de torneos nuevas se suben y se publican desde BFC ID (panel → Galería, botón «Publicar en la web») y salen primero en la galería del sitio. Estas son las fotos viejas de la web: para cambiar o borrar una, avisale a la agencia.
       </div>
 
       <div id="galleryTableWrap" style="margin-bottom:2rem;overflow-x:auto">
@@ -499,7 +499,6 @@ img{max-width:100%;display:block}
               <th style="padding:.5rem .75rem">Preview</th>
               <th style="padding:.5rem .75rem">Descripción</th>
               <th style="padding:.5rem .75rem">Año</th>
-              <th style="padding:.5rem .75rem">Acciones</th>
             </tr>
           </thead>
           <tbody id="galleryTableBody"></tbody>
@@ -507,35 +506,7 @@ img{max-width:100%;display:block}
       </div>
 
       <div style="margin-bottom:.75rem;text-align:right">
-        <span id="galleryCount" style="font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--dim);letter-spacing:.05em">0 / 40 fotos</span>
-      </div>
-
-      <div style="margin-top:2rem;padding:1.5rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px">
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.08em;color:#D4A017;margin-bottom:1.25rem">AGREGAR FOTO A LA GALERÍA</h3>
-        <div class="form-group">
-          <label class="form-label">Foto</label>
-          <div class="upload-dropzone" id="uploadDropzone">
-            <i class="ph ph-upload-simple" style="font-size:2rem;color:var(--gold)"></i>
-            <p style="margin:.5rem 0 0;font-size:.9rem;color:var(--dim)">Arrastrá una foto o <span style="color:var(--gold);cursor:pointer">hacé click para seleccionar</span></p>
-            <p style="font-size:.75rem;color:var(--dim);margin-top:.25rem">JPG, WEBP, PNG — máx. 5MB</p>
-            <input type="file" id="fileInput" accept="image/jpeg,image/webp,image/png" style="display:none">
-          </div>
-          <img id="addPreview" src="" alt="" style="margin-top:.75rem;width:100%;max-height:160px;object-fit:contain;border-radius:4px;background:rgba(255,255,255,0.03);display:none">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Descripción / Alt</label>
-          <input type="text" class="form-input" id="addAlt" placeholder="Entrenamiento de K1" maxlength="120">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Caption (lightbox)</label>
-          <textarea class="form-textarea" id="addCaption" placeholder="Descripción que aparece en el lightbox" rows="2" maxlength="300"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Año</label>
-          <input type="text" class="form-input" id="addYear" placeholder="2025" maxlength="4">
-        </div>
-        <p id="addMsg" style="min-height:1.2em;font-size:.85rem;margin-bottom:.75rem"></p>
-        <button class="btn-primary" onclick="addGalleryPhoto()" style="width:100%">+ AGREGAR FOTO</button>
+        <span id="galleryCount" style="font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--dim);letter-spacing:.05em">0 fotos</span>
       </div>
 
     </section>
@@ -676,7 +647,7 @@ async function loadAdminGallery() {
   var countEl = document.getElementById('galleryCount');
   if (!tbody) return;
 
-  tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;color:var(--dim);text-align:center">Cargando...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="4" style="padding:1rem;color:var(--dim);text-align:center">Cargando...</td></tr>';
 
   const { data, error } = await sb
     .from('community_photos')
@@ -684,16 +655,16 @@ async function loadAdminGallery() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    tbody.innerHTML = '<tr><td colspan="5" style="color:#C8102E;padding:1rem;text-align:center">Error cargando fotos: ' + escHtml(error.message) + '</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" style="color:#C8102E;padding:1rem;text-align:center">Error cargando fotos: ' + escHtml(error.message) + '</td></tr>';
     return;
   }
 
   adminGalleryData = data || [];
 
-  if (countEl) countEl.textContent = adminGalleryData.length + ' / 40 fotos';
+  if (countEl) countEl.textContent = adminGalleryData.length + ' fotos';
 
   if (!adminGalleryData.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;color:var(--dim);text-align:center">No hay fotos aún.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" style="padding:1rem;color:var(--dim);text-align:center">No hay fotos aún.</td></tr>';
     return;
   }
 
@@ -703,10 +674,6 @@ async function loadAdminGallery() {
       '<td style="padding:.5rem .75rem"><img src="' + escHtml(photo.photo_url) + '" alt="' + escHtml(photo.author_name || '') + '" style="width:60px;height:44px;object-fit:cover;border-radius:4px;background:var(--surface)" onerror="this.style.background=\'#222\';this.style.opacity=\'0.3\'"></td>' +
       '<td style="padding:.5rem .75rem">' + escHtml(photo.author_name || '—') + '</td>' +
       '<td style="padding:.5rem .75rem;color:var(--dim)">' + escHtml(photo.category || '—') + '</td>' +
-      '<td style="padding:.5rem .75rem">' +
-        '<button class="btn-edit-gallery" onclick="openGalleryEdit(\'' + escHtml(photo.id) + '\')" title="Editar" style="margin-right:6px">✏️</button>' +
-        '<button class="btn-del-gallery" onclick="deletePhoto(\'' + escHtml(photo.id) + '\',\'' + escUrl(photo.photo_url) + '\')" title="Eliminar">🗑️</button>' +
-      '</td>' +
     '</tr>';
   }).join('');
 }
