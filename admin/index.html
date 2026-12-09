@@ -449,12 +449,15 @@ img{max-width:100%;display:block}
     <div class="login-logo-fallback" id="logoFallback">BFC</div>
     <h1 class="login-title">PANEL DE ADMINISTRACIÓN</h1>
     <p class="login-sub">Bonati Fight Club</p>
+    <div class="pass-wrap" style="margin-bottom:.75rem">
+      <input type="email" id="emailInput" placeholder="Email" autocomplete="username">
+    </div>
     <div class="pass-wrap">
       <input type="password" id="passInput" placeholder="Contraseña" autocomplete="current-password">
       <button class="eye-btn" id="eyeBtn" type="button" aria-label="Ver contraseña">👁</button>
     </div>
     <button class="login-btn" id="loginBtn">INGRESAR</button>
-    <p class="login-error" id="loginError">Contraseña incorrecta</p>
+    <p class="login-error" id="loginError">Email o contraseña incorrectos</p>
   </div>
 </div>
 
@@ -487,8 +490,8 @@ img{max-width:100%;display:block}
         <h2 class="section-title" style="color:var(--gold)">GESTIÓN DE GALERÍA</h2>
         <a href="../index.html#galeria" target="_blank" class="btn-ghost">Ver galería en el sitio ↗</a>
       </div>
-      <div class="gallery-info-banner" style="border-left-color:#4ade80">
-        ✅ Los cambios se guardan automáticamente en Supabase y se reflejan en el sitio al instante.
+      <div class="gallery-info-banner" style="border-left-color:#D4A017">
+        Solo lectura. Las fotos nuevas de torneos se publican desde BFC ID (panel → Galería).
       </div>
 
       <div id="galleryTableWrap" style="margin-bottom:2rem;overflow-x:auto">
@@ -499,7 +502,7 @@ img{max-width:100%;display:block}
               <th style="padding:.5rem .75rem">Preview</th>
               <th style="padding:.5rem .75rem">Descripción</th>
               <th style="padding:.5rem .75rem">Año</th>
-              <th style="padding:.5rem .75rem">Acciones</th>
+              <th style="padding:.5rem .75rem"></th>
             </tr>
           </thead>
           <tbody id="galleryTableBody"></tbody>
@@ -510,7 +513,7 @@ img{max-width:100%;display:block}
         <span id="galleryCount" style="font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--dim);letter-spacing:.05em">0 / 40 fotos</span>
       </div>
 
-      <div style="margin-top:2rem;padding:1.5rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px">
+      <div hidden style="margin-top:2rem;padding:1.5rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px">
         <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.08em;color:#D4A017;margin-bottom:1.25rem">AGREGAR FOTO A LA GALERÍA</h3>
         <div class="form-group">
           <label class="form-label">Foto</label>
@@ -546,17 +549,8 @@ img{max-width:100%;display:block}
         <h2 class="section-title">GESTIÓN DE RESEÑAS <span class="badge zero" id="pendingReviewsCount">0</span></h2>
       </div>
       <div class="rls-notice" id="rlsNotice" style="display:none">
-        <strong>⚠️ Configuración de Supabase necesaria</strong>
-        Para que el panel pueda ver y moderar reseñas pendientes, ejecutá este SQL en Supabase → SQL Editor:
-        <code>-- Permitir leer todas las reseñas (incluyendo pendientes)
-drop policy if exists "read_reviews" on public.site_reviews;
-create policy "read_reviews" on public.site_reviews for select using (true);
-
--- Permitir aprobar y eliminar reseñas
-create policy if not exists "update_reviews" on public.site_reviews
-  for update using (true) with check (true);
-create policy if not exists "delete_reviews" on public.site_reviews
-  for delete using (true);</code>
+        <strong>⚠️ No se pudieron leer las reseñas</strong>
+        Revisá que tu usuario esté en <code>public.site_admins</code> y que se haya corrido <code>_tools/cerrar-site-reviews.sql</code> en el proyecto de la web en Supabase.
       </div>
       <div class="filter-pills">
         <button class="pill active" data-filter="all" onclick="setReviewFilter('all',this)">TODAS</button>
@@ -606,7 +600,8 @@ create policy if not exists "delete_reviews" on public.site_reviews
 /* ── CONFIG ── */
 const SUPABASE_URL = 'https://kmlobikkamhnzkmbtckg.supabase.co'
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttbG9iaWtrYW1obnprbWJ0Y2tnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4MjYyOTQsImV4cCI6MjA5MjQwMjI5NH0.yeN_hygM4q9tZIq4hst6-6SzeAf5mdLnTuWG-eLatts'
-const HASH = btoa('BFC2025admin')
+/* Sin contraseña en el código: el ingreso es con Supabase Auth (email y contraseña)
+   y solo pasan los usuarios cargados en public.site_admins. Los permisos los pone RLS. */
 
 let sb = null
 let allReviews = []
@@ -616,37 +611,63 @@ let galleryEditId = null
 let adminSelectedFile = null
 
 /* ── AUTH ── */
-function checkAuth() {
-  if (sessionStorage.getItem('bfc_admin') === 'authenticated') showDashboard()
+function client() {
+  if (!sb) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  return sb
 }
 
-function login() {
-  const val = document.getElementById('passInput').value
-  if (btoa(val) === HASH) {
-    sessionStorage.setItem('bfc_admin', 'authenticated')
+async function isSiteAdmin() {
+  const { data, error } = await client().rpc('is_site_admin')
+  return !error && data === true
+}
+
+async function checkAuth() {
+  const { data } = await client().auth.getSession()
+  if (data && data.session && await isSiteAdmin()) showDashboard()
+}
+
+function loginFail(msg) {
+  const box = document.getElementById('loginBox')
+  box.classList.remove('shake')
+  void box.offsetWidth
+  box.classList.add('shake')
+  const err = document.getElementById('loginError')
+  err.textContent = msg
+  err.classList.add('show')
+  document.getElementById('passInput').value = ''
+}
+
+async function login() {
+  const email = document.getElementById('emailInput').value.trim()
+  const password = document.getElementById('passInput').value
+  if (!email || !password) { loginFail('Completá email y contraseña'); return }
+  const btn = document.getElementById('loginBtn')
+  btn.disabled = true
+  try {
+    const { error } = await client().auth.signInWithPassword({ email, password })
+    if (error) { loginFail('Email o contraseña incorrectos'); return }
+    if (!(await isSiteAdmin())) {
+      await client().auth.signOut()
+      loginFail('Este usuario no tiene permiso para el panel')
+      return
+    }
     document.getElementById('loginScreen').classList.add('fade-out')
     setTimeout(showDashboard, 400)
-  } else {
-    const box = document.getElementById('loginBox')
-    box.classList.remove('shake')
-    void box.offsetWidth
-    box.classList.add('shake')
-    document.getElementById('loginError').classList.add('show')
-    document.getElementById('passInput').value = ''
+  } finally {
+    btn.disabled = false
   }
 }
 
-function logout() {
-  sessionStorage.removeItem('bfc_admin')
+async function logout() {
+  await client().auth.signOut()
   location.reload()
 }
 
 function showDashboard() {
   document.getElementById('loginScreen').style.display = 'none'
   document.getElementById('dashboard').classList.add('visible')
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  client()
   loadAdminGallery()
-  initDropzone()
   loadReviews()
 }
 
@@ -703,10 +724,7 @@ async function loadAdminGallery() {
       '<td style="padding:.5rem .75rem"><img src="' + escHtml(photo.photo_url) + '" alt="' + escHtml(photo.author_name || '') + '" style="width:60px;height:44px;object-fit:cover;border-radius:4px;background:var(--surface)" onerror="this.style.background=\'#222\';this.style.opacity=\'0.3\'"></td>' +
       '<td style="padding:.5rem .75rem">' + escHtml(photo.author_name || '—') + '</td>' +
       '<td style="padding:.5rem .75rem;color:var(--dim)">' + escHtml(photo.category || '—') + '</td>' +
-      '<td style="padding:.5rem .75rem">' +
-        '<button class="btn-edit-gallery" onclick="openGalleryEdit(\'' + escHtml(photo.id) + '\')" title="Editar" style="margin-right:6px">✏️</button>' +
-        '<button class="btn-del-gallery" onclick="deletePhoto(\'' + escHtml(photo.id) + '\',\'' + escUrl(photo.photo_url) + '\')" title="Eliminar">🗑️</button>' +
-      '</td>' +
+      '<td style="padding:.5rem .75rem;color:var(--dim)">—</td>' +
     '</tr>';
   }).join('');
 }
@@ -1042,6 +1060,7 @@ function errState(msg) {
 /* ── EVENTS ── */
 document.getElementById('loginBtn').addEventListener('click', login)
 document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') login() })
+document.getElementById('emailInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('passInput').focus() })
 document.getElementById('eyeBtn').addEventListener('click', () => {
   const inp = document.getElementById('passInput')
   inp.type = inp.type === 'password' ? 'text' : 'password'
