@@ -1,6 +1,11 @@
-/* BFC · GALERÍA — Supabase community_photos (sin respaldo de relleno)
-   Carga diferida: la consulta sale recién cuando el visitante se acerca a la sección.
-   Paginada de a PAGE_SIZE fotos con botón "Ver más fotos". Usa el cliente compartido BFC_API. */
+/* BFC · GALERÍA — dos fuentes, sin fotos de relleno
+   1) Fotos de torneos publicadas desde BFC ID (GET socios.bonatifightclub.com.ar/api/galeria):
+      salen primero. Se piden una sola vez (hasta 200) y se muestran de a PAGE_SIZE desde memoria.
+   2) Fotos de la comunidad (Supabase community_photos): siguen cuando se agotan las de BFC ID.
+      Paginadas con limit/offset (el offset cuenta solo filas de la comunidad).
+   Si una fuente falla se muestra la otra; si fallan o vienen vacías las dos, se oculta la sección.
+   Carga diferida: las consultas salen recién cuando el visitante se acerca a la sección.
+   Botón "Ver más fotos" mientras alguna fuente tenga más. Usa el cliente compartido BFC_API. */
 (function () {
   'use strict';
 
@@ -9,8 +14,19 @@
   var currentIndex = 0;
   var sectionVisible = false;
   var GALLERY_DATA = [];
-  var nextOffset = 0;
+  var nextOffset = 0;      /* offset de community_photos (solo filas de la comunidad) */
   var loading = false;
+
+  var BFC_URL    = 'https://socios.bonatifightclub.com.ar/api/galeria';
+  var BFC_PREFIX = 'https://socios.bonatifightclub.com.ar/api/galeria/foto/';
+  var BFC_KEY    = 'bfc:galeria:bfcid:v1';
+  var BFC_TTL    = 5 * 60 * 1000;
+  var BFC_TIMEOUT = 8000;
+
+  var bfcList = [];        /* fotos de BFC ID ya validadas, todas en memoria */
+  var bfcShown = 0;
+  var communityMore = false;
+  var firstPage = null;    /* primera página de la comunidad, si se pidió y aún no se mostró */
 
   /* ─── API ───────────────────────────────────────────────────── */
   function loadPage(offset) {
@@ -24,6 +40,64 @@
     }).catch(function (e) {
       console.error('Error cargando galería:', e);
       return null;
+    });
+  }
+
+  /* ─── BFC ID ────────────────────────────────────────────────── */
+  function okUrl(u) {
+    return typeof u === 'string' && u.indexOf(BFC_PREFIX) === 0;
+  }
+
+  function mapBfc(f) {
+    var torneo = (typeof f.torneo === 'string') ? f.torneo : '';
+    var desc   = (typeof f.descripcion === 'string' && f.descripcion) ? f.descripcion : '';
+    return {
+      src:     f.url,
+      thumb:   f.miniatura,
+      alt:     desc || torneo,
+      caption: desc ? (torneo + ' · ' + desc) : torneo,
+      year:    String(f.anio || ''),
+      w:       (typeof f.ancho === 'number' && f.ancho > 0) ? f.ancho : 0,
+      h:       (typeof f.alto === 'number' && f.alto > 0) ? f.alto : 0
+    };
+  }
+
+  /* Nunca lanza: ante cualquier problema devuelve [] y la galería sigue con la comunidad */
+  function loadBfcId() {
+    try {
+      var raw = sessionStorage.getItem(BFC_KEY);
+      if (raw) {
+        var c = JSON.parse(raw);
+        if (c && Date.now() - c.t <= BFC_TTL && Array.isArray(c.v)) return Promise.resolve(c.v);
+        sessionStorage.removeItem(BFC_KEY);
+      }
+    } catch (e) {}
+
+    var ctrl  = typeof AbortController === 'function' ? new AbortController() : null;
+    var opts  = { credentials: 'omit', headers: { Accept: 'application/json' } };
+    var timer = null;
+    if (ctrl) {
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, BFC_TIMEOUT);
+    }
+    var req;
+    try { req = fetch(BFC_URL, opts); } catch (e) { clearTimeout(timer); return Promise.resolve([]); }
+
+    return req.then(function (res) {
+      if (!res.ok) { clearTimeout(timer); return []; }
+      return res.json().then(function (data) {
+        clearTimeout(timer);
+        if (!data || data.version !== 1 || !Array.isArray(data.fotos)) return [];
+        var list = [];
+        data.fotos.forEach(function (f) {
+          if (f && okUrl(f.url) && okUrl(f.miniatura)) list.push(mapBfc(f));
+        });
+        try { sessionStorage.setItem(BFC_KEY, JSON.stringify({ t: Date.now(), v: list })); } catch (e) {}
+        return list;
+      });
+    }).catch(function () {
+      clearTimeout(timer);
+      return [];
     });
   }
 
@@ -61,8 +135,12 @@
       item.setAttribute('data-year', photo.year || '');
 
       var img = document.createElement('img');
-      img.src = photo.src;
+      img.src = photo.thumb || photo.src;
       img.alt = photo.alt || '';
+      if (photo.w && photo.h) {
+        img.setAttribute('width', photo.w);
+        img.setAttribute('height', photo.h);
+      }
       img.loading = 'lazy';
       img.decoding = 'async';
 
@@ -282,6 +360,30 @@
     btn.parentNode.hidden = !hasMore;
   }
 
+  function hasMore() {
+    return bfcShown < bfcList.length || communityMore;
+  }
+
+  /* Próximo lote de hasta PAGE_SIZE fotos: primero BFC ID (de memoria), después la comunidad.
+     Devuelve null si no hay nada que mostrar por un error de la comunidad. */
+  async function nextBatch() {
+    var out = bfcList.slice(bfcShown, bfcShown + PAGE_SIZE);
+    bfcShown += out.length;
+    if (out.length < PAGE_SIZE && communityMore) {
+      var res = firstPage || await loadPage(nextOffset);
+      firstPage = null;
+      if (res) {
+        var rows = res.data.map(mapRow);
+        out = out.concat(rows);
+        nextOffset += rows.length;
+        communityMore = !!res.hasMore;
+      } else if (!out.length) {
+        return null;
+      }
+    }
+    return out;
+  }
+
   async function loadMore() {
     var grid = document.getElementById('galleryGrid');
     var btn  = document.getElementById('galleryMore');
@@ -289,20 +391,18 @@
     loading = true;
     if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Cargando…'; }
 
-    var res = await loadPage(nextOffset);
+    var photos = await nextBatch();
     loading = false;
     if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Ver más fotos'; }
-    if (!res) return;
+    if (!photos) return;
 
-    var photos = res.data.map(mapRow);
     var start = GALLERY_DATA.length;
     GALLERY_DATA = GALLERY_DATA.concat(photos);
-    nextOffset += photos.length;
 
     var items = buildItems(grid, photos, start);
     wireHover(items);
     animateEntrance(items);
-    setMore(grid, res.hasMore);
+    setMore(grid, hasMore());
   }
 
   /* ─── MAIN ──────────────────────────────────────────────────── */
@@ -312,14 +412,22 @@
 
     showSkeleton(grid);
     loading = true;
-    var res = await loadPage(0);
-    loading = false;
+    /* Las dos fuentes en paralelo: una lenta no frena a la otra (ninguna lanza) */
+    var results = await Promise.all([loadBfcId(), loadPage(0)]);
+    var res = results[1];
 
-    /* Solo fotos reales desde Supabase: sin fotos de relleno de respaldo */
-    var photos = (res && res.data.length) ? res.data.map(mapRow) : [];
+    bfcList = results[0] || [];
+    bfcShown = 0;
+    firstPage = res;
+    communityMore = !!(res && res.data.length);   /* la primera página aún no se mostró */
+    nextOffset = 0;
+
+    /* Si la comunidad no trajo nada, no hay primera página que reutilizar */
+    var photos = await nextBatch();
+    loading = false;
+    photos = photos || [];
 
     GALLERY_DATA = photos;
-    nextOffset = photos.length;
     grid.innerHTML = '';
 
     var section = document.getElementById('galeria');
@@ -332,7 +440,7 @@
     var items = buildItems(grid, photos, 0);
     wireHover(items);
     observeEntrance(items);
-    setMore(grid, res.hasMore);
+    setMore(grid, hasMore());
 
     if (section) initParallax(grid, section);
   }
