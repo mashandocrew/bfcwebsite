@@ -139,7 +139,7 @@ const BFC_I18N = {
       lead: 'El equipo de MMA y Wrestling de Bonati Fight Club. Nació en 2025 y ya compite en eventos locales y nacionales.',
       s1: 'Fundado', s1v: '2025',
       s2: '20:00 a 21:30', s2v: 'Lun · Mié · Vie',
-      s3: 'Disciplinas', s3v: 'MMA · Wrestling · Submission',
+      s3: 'Disciplinas', s3v: 'MMA · Jiu-jitsu · Wrestling',
       cta1: 'WhatsApp MMA',
       cta2: 'Ver página completa'
     },
@@ -165,7 +165,7 @@ const BFC_I18N = {
       eyebrow:    '08 — Reseñas',
       title:      'Reseñas de <b>alumnos.</b>',
       lead:       'Opiniones reales de nuestros alumnos.',
-      rating:     '4,9 ★ en Google · 112 reseñas (octubre 2026)',
+      rating:     '4,9 ★ en Google',
       formTitle:  'Dejá tu reseña',
       namePlaceholder: 'Tu nombre',
       textPlaceholder: '¿Qué te pareció el gimnasio?',
@@ -218,6 +218,7 @@ const BFC_I18N = {
       formTime: 'Franja horaria',
       timeMorning: 'Mañana',
       timeAfternoon: 'Tarde',
+      timeNight: 'Noche',
       formSend: 'Enviar por WhatsApp'
     },
     footer: {
@@ -322,7 +323,7 @@ const BFC_I18N = {
       lead: 'Bonati Fight Club\'s MMA and Wrestling team. Founded in 2025 and already competing in local and national events.',
       s1: 'Founded', s1v: '2025',
       s2: '8:00 to 9:30 pm', s2v: 'Mon · Wed · Fri',
-      s3: 'Disciplines', s3v: 'MMA · Wrestling · Submission',
+      s3: 'Disciplines', s3v: 'MMA · Jiu-jitsu · Wrestling',
       cta1: 'WhatsApp MMA', cta2: 'Full page'
     },
     comm: {
@@ -347,7 +348,7 @@ const BFC_I18N = {
       eyebrow:    '08 — Reviews',
       title:      'Student <b>reviews.</b>',
       lead:       'Real opinions from our students.',
-      rating:     '4.9 ★ on Google · 112 reviews (October 2026)',
+      rating:     '4.9 ★ on Google',
       formTitle:  'Leave a review',
       namePlaceholder: 'Your name',
       textPlaceholder: 'What did you think of the gym?',
@@ -393,7 +394,7 @@ const BFC_I18N = {
       formModality: 'Discipline you are interested in',
       modK1: 'K1 / Muay Thai', modMMA: 'MMA / Wrestling',
       formTime: 'Preferred time slot',
-      timeMorning: 'Morning', timeAfternoon: 'Afternoon',
+      timeMorning: 'Morning', timeAfternoon: 'Afternoon', timeNight: 'Evening',
       formSend: 'Send via WhatsApp'
     },
     footer: {
@@ -496,7 +497,7 @@ const BFC_I18N = {
       lead: 'A equipe de MMA e Wrestling do Bonati Fight Club. Nasceu em 2025 e já compete em eventos locais e nacionais.',
       s1: 'Fundado', s1v: '2025',
       s2: '20h às 21h30', s2v: 'Seg · Qua · Sex',
-      s3: 'Modalidades', s3v: 'MMA · Wrestling · Submission',
+      s3: 'Modalidades', s3v: 'MMA · Jiu-jitsu · Wrestling',
       cta1: 'WhatsApp MMA', cta2: 'Página completa'
     },
     comm: {
@@ -521,7 +522,7 @@ const BFC_I18N = {
       eyebrow:    '08 — Avaliações',
       title:      'Avaliações de <b>alunos.</b>',
       lead:       'Opiniões reais dos nossos alunos.',
-      rating:     '4,9 ★ no Google · 112 avaliações (outubro 2026)',
+      rating:     '4,9 ★ no Google',
       formTitle:  'Deixe sua avaliação',
       namePlaceholder: 'Seu nome',
       textPlaceholder: 'O que você achou da academia?',
@@ -567,7 +568,7 @@ const BFC_I18N = {
       formModality: 'Modalidade de interesse',
       modK1: 'K1 / Muay Thai', modMMA: 'MMA / Wrestling',
       formTime: 'Faixa de horário',
-      timeMorning: 'Manhã', timeAfternoon: 'Tarde',
+      timeMorning: 'Manhã', timeAfternoon: 'Tarde', timeNight: 'Noite',
       formSend: 'Enviar pelo WhatsApp'
     },
     footer: {
