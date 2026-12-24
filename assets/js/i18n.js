@@ -214,7 +214,7 @@ const BFC_I18N = {
       formAgePlaceholder: 'Ej: 25',
       formModality: 'Modalidad que te interesa',
       modK1: 'K1 / Muay Thai',
-      modMMA: 'MMA / Wrestling',
+      modMMA: 'MMA / Jiu-jitsu / Wrestling',
       formTime: 'Franja horaria',
       timeMorning: 'Mañana',
       timeAfternoon: 'Tarde',
@@ -392,7 +392,7 @@ const BFC_I18N = {
       formName: 'Your name', formPlaceholderName: 'Full name',
       formAge: 'Your age', formAgePlaceholder: 'E.g. 25',
       formModality: 'Discipline you are interested in',
-      modK1: 'K1 / Muay Thai', modMMA: 'MMA / Wrestling',
+      modK1: 'K1 / Muay Thai', modMMA: 'MMA / Jiu-jitsu / Wrestling',
       formTime: 'Preferred time slot',
       timeMorning: 'Morning', timeAfternoon: 'Afternoon', timeNight: 'Evening',
       formSend: 'Send via WhatsApp'
@@ -566,7 +566,7 @@ const BFC_I18N = {
       formName: 'Seu nome', formPlaceholderName: 'Nome e sobrenome',
       formAge: 'Sua idade', formAgePlaceholder: 'Ex: 25',
       formModality: 'Modalidade de interesse',
-      modK1: 'K1 / Muay Thai', modMMA: 'MMA / Wrestling',
+      modK1: 'K1 / Muay Thai', modMMA: 'MMA / Jiu-jitsu / Wrestling',
       formTime: 'Faixa de horário',
       timeMorning: 'Manhã', timeAfternoon: 'Tarde', timeNight: 'Noite',
       formSend: 'Enviar pelo WhatsApp'

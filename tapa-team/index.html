@@ -13,17 +13,17 @@
   </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0A0A0A" />
-<title>MMA y Wrestling en Godoy Cruz, Mendoza | Tapa Team · BFC</title>
-<meta name="description" content="Tapa Team, el equipo de MMA y Wrestling de Bonati Fight Club en Balcarce 230, Godoy Cruz, Mendoza. Para iniciantes y competidores, desde los 12 años." />
+<title>MMA, Jiu-jitsu y Wrestling en Godoy Cruz, Mendoza | Tapa Team</title>
+<meta name="description" content="Tapa Team, el equipo de MMA, Jiu-jitsu y Wrestling de Bonati Fight Club en Balcarce 230, Godoy Cruz, Mendoza. Para iniciantes y competidores, desde los 12 años." />
 <link rel="canonical" href="https://bonatifightclub.com.ar/tapa-team/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_AR" />
 <meta property="og:site_name" content="Bonati Fight Club" />
 <meta property="og:url" content="https://bonatifightclub.com.ar/tapa-team/" />
-<meta property="og:title" content="Tapa Team · MMA y Wrestling en Godoy Cruz, Mendoza" />
-<meta property="og:description" content="Tapa Team, el equipo de MMA y Wrestling de Bonati Fight Club en Balcarce 230, Godoy Cruz, Mendoza. Para iniciantes y competidores, desde los 12 años." />
+<meta property="og:title" content="Tapa Team · MMA, Jiu-jitsu y Wrestling en Godoy Cruz, Mendoza" />
+<meta property="og:description" content="Tapa Team, el equipo de MMA, Jiu-jitsu y Wrestling de Bonati Fight Club en Balcarce 230, Godoy Cruz, Mendoza. Para iniciantes y competidores, desde los 12 años." />
 <meta property="og:image" content="https://bonatifightclub.com.ar/assets/images/tapa-team-squad.jpg" />
-<meta property="og:image:alt" content="Equipo Tapa Team de MMA y Wrestling, Bonati Fight Club" />
+<meta property="og:image:alt" content="Equipo Tapa Team de MMA, Jiu-jitsu y Wrestling, Bonati Fight Club" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://bonatifightclub.com.ar/assets/images/tapa-team-squad.jpg" />
 <script type="application/ld+json">
@@ -35,9 +35,10 @@
       "@id": "https://bonatifightclub.com.ar/#tapa-team",
       "name": "Tapa Team",
       "url": "https://bonatifightclub.com.ar/tapa-team/",
-      "description": "Equipo de MMA y Wrestling que entrena dentro de Bonati Fight Club en Godoy Cruz, Mendoza. Fundado en 2025; compite en eventos locales y nacionales.",
+      "description": "Equipo de MMA, Jiu-jitsu y Wrestling que entrena dentro de Bonati Fight Club en Godoy Cruz, Mendoza. Fundado en 2025; compite en eventos locales y nacionales.",
       "sport": [
         "Mixed Martial Arts",
+        "Jiu-Jitsu",
         "Wrestling"
       ],
       "foundingDate": "2025",
@@ -64,8 +65,8 @@
       "@type": "WebPage",
       "@id": "https://bonatifightclub.com.ar/tapa-team/#webpage",
       "url": "https://bonatifightclub.com.ar/tapa-team/",
-      "name": "MMA y Wrestling en Godoy Cruz, Mendoza | Tapa Team · BFC",
-      "description": "Tapa Team, el equipo de MMA y Wrestling de Bonati Fight Club en Balcarce 230, Godoy Cruz, Mendoza. Para iniciantes y competidores, desde los 12 años.",
+      "name": "MMA, Jiu-jitsu y Wrestling en Godoy Cruz, Mendoza | Tapa Team",
+      "description": "Tapa Team, el equipo de MMA, Jiu-jitsu y Wrestling de Bonati Fight Club en Balcarce 230, Godoy Cruz, Mendoza. Para iniciantes y competidores, desde los 12 años.",
       "inLanguage": "es-AR",
       "isPartOf": {
         "@id": "https://bonatifightclub.com.ar/#website"
@@ -91,7 +92,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Tapa Team · MMA y Wrestling",
+          "name": "Tapa Team · MMA, Jiu-jitsu y Wrestling",
           "item": "https://bonatifightclub.com.ar/tapa-team/"
         }
       ]
@@ -105,7 +106,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/main.css?v=19" />
+<link rel="stylesheet" href="../assets/css/main.css?v=20" />
 <link rel="stylesheet" href="../assets/css/animations.css" />
 <link rel="stylesheet" href="../assets/css/icons.css?v=1" />
 
@@ -187,7 +188,7 @@
   }
   .pillars-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 0;
     border: var(--border-hair);
   }
@@ -331,6 +332,11 @@
   @media (max-width: 768px) { .tt-gallery-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .tt-gallery-grid { grid-template-columns: 1fr; } }
 
+  @media (min-width: 901px) and (max-width: 1280px) {
+    .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillar:nth-child(2) { border-right: 0; }
+    .pillar:nth-child(-n+2) { border-bottom: var(--border-hair); }
+  }
   @media (max-width: 900px) {
     .pillars-grid { grid-template-columns: 1fr; }
     .pillar { border-right: 0; border-bottom: var(--border-hair); }
@@ -398,20 +404,21 @@
       </div>
       <a href="https://socios.bonatifightclub.com.ar/login?lang=es&amp;utm_source=web&amp;utm_medium=boton&amp;utm_campaign=bfcid" class="nav-socios" data-bfcid="socios"><span data-i18n="nav.members">Socios</span></a>
       <a href="https://socios.bonatifightclub.com.ar/prueba?lang=es&amp;utm_source=web&amp;utm_medium=boton&amp;utm_campaign=bfcid" class="btn ghost nav-trial" data-bfcid="prueba"><span data-i18n="nav.trial">Clase de prueba</span></a>
-      <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Wrestling." target="_blank" rel="noopener" class="btn gold nav-cta">WhatsApp MMA</a>
+      <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Jiu-jitsu%20/%20Wrestling." target="_blank" rel="noopener" class="btn gold nav-cta">WhatsApp MMA</a>
     </div>
   </div>
 </header>
+<script src="../assets/js/cierres.js?v=1"></script>
 
 <!-- HERO -->
 <section class="tt-hero" id="home">
   <div class="tt-hero-bg"></div>
   <div class="tt-hero-content">
     <span class="tag"><span class="dot"></span> TAPA TEAM · GODOY CRUZ</span>
-    <h1>MMA y Wrestling <br>en Godoy Cruz. <b>Sin filtros.</b></h1>
-    <p class="lead">El equipo de MMA y Wrestling de Bonati Fight Club, en Balcarce 230, Godoy Cruz. Nació en 2025 y ya compite en eventos locales y nacionales.</p>
+    <h1>MMA, Jiu-jitsu <br>y Wrestling <br>en Godoy Cruz. <b>Sin filtros.</b></h1>
+    <p class="lead">El equipo de MMA, Jiu-jitsu y Wrestling de Bonati Fight Club, en Balcarce 230, Godoy Cruz. Nació en 2025 y ya compite en eventos locales y nacionales.</p>
     <div class="ctas">
-      <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Wrestling." target="_blank" rel="noopener" class="btn gold">
+      <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Jiu-jitsu%20/%20Wrestling." target="_blank" rel="noopener" class="btn gold">
         <i class="ph-fill ph-whatsapp-logo"></i>
         <span>Sumate al equipo</span>
       </a>
@@ -443,7 +450,12 @@
         <p>Derribos, control en el suelo y defensa personal. Es la base del MMA.</p>
       </article>
       <article class="pillar">
-        <span class="pillar-num">03 / COMPETENCIA</span>
+        <span class="pillar-num">03 / JIU-JITSU</span>
+        <h3>Lucha en el suelo</h3>
+        <p>Posiciones, controles, llaves y estrangulaciones. Es la parte del MMA que se pelea en el piso.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-num">04 / COMPETENCIA</span>
         <h3>Rumbo a los circuitos</h3>
         <p>Nuestros peleadores ya compiten en eventos locales y nacionales. El próximo objetivo es Sudamérica.</p>
       </article>
@@ -467,7 +479,7 @@
         </div>
 
         <div class="tapa-ctas">
-          <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Wrestling."
+          <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Jiu-jitsu%20/%20Wrestling."
              target="_blank" rel="noopener" class="btn gold">
             <i class="ph-fill ph-whatsapp-logo"></i>
             <span>Reservar clase de prueba</span>
@@ -488,7 +500,7 @@
   <div class="tt-squad-bg"></div>
   <div class="tt-squad-inner">
     <h2>TAPA <span>TEAM</span></h2>
-    <p class="tt-squad-sub">MMA &amp; Wrestling · Godoy Cruz, Mendoza</p>
+    <p class="tt-squad-sub">MMA · Jiu-jitsu · Wrestling · Godoy Cruz, Mendoza</p>
   </div>
 </section>
 
@@ -541,7 +553,7 @@
       Balcarce 230, Godoy Cruz. Mendoza, Argentina. Escribinos por WhatsApp y coordinamos tus 2 clases de prueba gratis.
     </p>
     <div style="display:flex;justify-content:center;gap:0.8rem;flex-wrap:wrap;margin-top:2rem;">
-      <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Wrestling." target="_blank" rel="noopener" class="btn gold">
+      <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Jiu-jitsu%20/%20Wrestling." target="_blank" rel="noopener" class="btn gold">
         <i class="ph-fill ph-whatsapp-logo"></i>
         <span>+54 9 261 571-0531</span>
       </a>
@@ -571,13 +583,13 @@
       <div><h4>Info</h4>
         <ul>
           <li><a href="../#contact">Contacto</a></li>
-          <li><a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Wrestling." target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Jiu-jitsu%20/%20Wrestling." target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
       <div><h4>Seguinos</h4>
         <div class="socials">
           <a href="https://instagram.com/bonati_fightclub" target="_blank" rel="noopener"><i class="ph-fill ph-instagram-logo"></i></a>
-          <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Wrestling." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo"></i></a>
+          <a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20de%20MMA%20/%20Jiu-jitsu%20/%20Wrestling." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo"></i></a>
         </div>
       </div>
     </div>
@@ -594,7 +606,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/i18n.js?v=22"></script>
+<script src="../assets/js/i18n.js?v=23"></script>
 <script src="../assets/js/main.js?v=10"></script>
 <script src="../assets/js/tracking.js?v=5"></script>
 <script>
