@@ -26,10 +26,10 @@ const BFC_I18N = {
       l1: 'Bonati',
       l2: 'Fight',
       l3: 'Club',
-      sub: 'Kickboxing K1, Muay Thai y MMA en Godoy Cruz, Mendoza. Desde 2010.',
-      cta1: 'Comenzar a entrenar',
+      sub: 'Kickboxing K1, Muay Thai y MMA en Godoy Cruz, Mendoza. Desde 2010. Las 2 primeras clases son gratis.',
+      cta1: 'Coordinar por WhatsApp',
       cta2: 'Ver la academia',
-      ctaTrial: 'Clase de prueba',
+      ctaTrial: 'Anotarme online',
       scroll: 'Deslizá para ver más'
     },
     counters: {
@@ -202,7 +202,7 @@ const BFC_I18N = {
     contact: {
       eyebrow: '10 — Contacto',
       title: 'Entrená con <b>nosotros.</b>',
-      lead: 'Las 2 primeras clases son gratis. Escribí a la línea de tu disciplina.',
+      lead: 'Las 2 primeras clases son gratis. Escribinos y coordinamos el día.',
       addr: 'Balcarce 230',
       city: 'M5501BQF Godoy Cruz, Mendoza',
       mapLoad: 'Ver mapa interactivo', mapDir: 'Cómo llegar',
@@ -246,8 +246,8 @@ const BFC_I18N = {
       location: 'Godoy Cruz · Mendoza · Argentina',
       tag: 'K1 · Muay Thai · MMA · Wrestling',
       l1: 'Bonati', l2: 'Fight', l3: 'Club',
-      sub: 'K1 kickboxing, Muay Thai and MMA in Godoy Cruz, Mendoza. Since 2010.',
-      cta1: 'Start training', cta2: 'Explore the gym', ctaTrial: 'Trial class',
+      sub: 'K1 kickboxing, Muay Thai and MMA in Godoy Cruz, Mendoza. Since 2010. Your first 2 classes are free.',
+      cta1: 'Message us on WhatsApp', cta2: 'Explore the gym', ctaTrial: 'Sign up online',
       scroll: 'Scroll to discover'
     },
     counters: {
@@ -385,7 +385,7 @@ const BFC_I18N = {
     contact: {
       eyebrow: '10 — Contact',
       title: 'Train with <b>us.</b>',
-      lead: 'Your first 2 classes are free. Message the line for your discipline.',
+      lead: 'Your first 2 classes are free. Message us and we will set the day.',
       addr: '230 Balcarce St.', city: 'M5501BQF Godoy Cruz, Mendoza',
       mapLoad: 'Open interactive map', mapDir: 'Get directions',
       walter: 'WhatsApp · Walter Bonati', ig: 'Official Instagram',
@@ -420,8 +420,8 @@ const BFC_I18N = {
       location: 'Godoy Cruz · Mendoza · Argentina',
       tag: 'K1 · Muay Thai · MMA · Wrestling',
       l1: 'Bonati', l2: 'Fight', l3: 'Club',
-      sub: 'Kickboxing K1, Muay Thai e MMA em Godoy Cruz, Mendoza. Desde 2010.',
-      cta1: 'Começar a treinar', cta2: 'Conhecer a academia', ctaTrial: 'Aula experimental',
+      sub: 'Kickboxing K1, Muay Thai e MMA em Godoy Cruz, Mendoza. Desde 2010. As 2 primeiras aulas são grátis.',
+      cta1: 'Combinar pelo WhatsApp', cta2: 'Conhecer a academia', ctaTrial: 'Inscrever-me online',
       scroll: 'Deslize para descobrir'
     },
     counters: {
@@ -559,7 +559,7 @@ const BFC_I18N = {
     contact: {
       eyebrow: '10 — Contato',
       title: 'Treine com a <b>gente.</b>',
-      lead: 'As 2 primeiras aulas são grátis. Fale com a linha da sua modalidade.',
+      lead: 'As 2 primeiras aulas são grátis. Escreva e combinamos o dia.',
       addr: 'Balcarce 230', city: 'M5501BQF Godoy Cruz, Mendoza',
       mapLoad: 'Ver mapa interativo', mapDir: 'Como chegar',
       walter: 'WhatsApp · Walter Bonati', ig: 'Instagram oficial',
