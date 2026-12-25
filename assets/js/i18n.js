@@ -6,6 +6,13 @@
 
 const BFC_I18N = {
   es: {
+    meta: { title: 'Kickboxing, Muay Thai y MMA en Godoy Cruz | Bonati Fight Club' },
+    gallery: { eyebrow: '07 — Galería', title: 'GALERÍA BFC', sub: 'Historia en imágenes', hint: 'Deslizá para ver más' },
+    msg: {
+      cfFaltan: 'Completá tu nombre y tu edad para continuar.', cfEdad: 'Las clases son desde los 12 años. Si tenés dudas, escribinos por WhatsApp.',
+      revFaltan: 'Completá tu nombre y tu reseña.', revEstrellas: 'Elegí una calificación con las estrellas.',
+      revGracias: '¡Gracias por tu reseña! La publicamos apenas la revisemos.', revError: 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.'
+    },
     nav: {
       home: 'Inicio',
       academy: 'Academia',
@@ -13,7 +20,7 @@ const BFC_I18N = {
       coaches: 'Profesores',
       tapa: 'Tapa Team',
       teens: 'Adolescentes',
-      classes: 'Clases', club: 'El club', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA y Wrestling',
+      classes: 'Clases', club: 'El club', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA y Jiu-jitsu',
       history: 'Historia', champions: 'Campeones', gallery: 'Galería', reviews: 'Reseñas',
       faq: 'Preguntas frecuentes', contactFull: 'Contacto y ubicación',
       contact: 'Contacto',
@@ -22,7 +29,7 @@ const BFC_I18N = {
     },
     hero: {
       location: 'Godoy Cruz · Mendoza · Argentina',
-      tag: 'K1 · Muay Thai · MMA · Wrestling',
+      tag: 'K1 · Muay Thai · MMA · Jiu-jitsu · Wrestling',
       l1: 'Bonati',
       l2: 'Fight',
       l3: 'Club',
@@ -39,7 +46,7 @@ const BFC_I18N = {
       champs: 'Clases de prueba gratis'
     },
     marquee: [
-      'K1 · Muay Thai · MMA · Wrestling',
+      'K1 · Muay Thai · MMA · Jiu-jitsu · Wrestling',
       'Balcarce 230, Godoy Cruz',
       '2 clases de prueba gratis',
       'Campeón Sudamericano FFG 2025',
@@ -48,7 +55,7 @@ const BFC_I18N = {
     disc: {
       eyebrow: '01 — Disciplinas',
       title: 'Kickboxing, Muay Thai <b>y MMA.</b>',
-      lead: 'K1, Muay Thai, MMA y Wrestling. Grupos para quien empieza y para quien compite.',
+      lead: 'K1, Muay Thai, MMA, Jiu-jitsu y Wrestling. Grupos para quien empieza y para quien compite.',
       k1: {
         kicker: '08:30 a 23:00',
         name: 'K1 Kickboxing',
@@ -63,8 +70,8 @@ const BFC_I18N = {
       },
       mma: {
         kicker: 'Lun · Mié · Vie · 20:00',
-        name: 'MMA & Wrestling',
-        desc: 'Artes marciales mixtas y lucha con Tapa Team, en el club desde 2025.',
+        name: 'MMA, Jiu-jitsu & Wrestling',
+        desc: 'Artes marciales mixtas, jiu-jitsu y lucha con Tapa Team, en el club desde 2025.',
         cta: 'Ver Tapa Team'
       }
     },
@@ -83,7 +90,7 @@ const BFC_I18N = {
     history: {
       eyebrow: '03 — Historia',
       title: 'Desde 2010 <b>en Godoy Cruz.</b>',
-      p1: 'Bonati Fight Club es una academia de deportes de combate en Godoy Cruz, Mendoza, fundada en 2010 por Walter Bonati. Está en Balcarce 230 y da clases de lunes a viernes, con turnos de mañana, tarde y noche. Enseña K1 Kickboxing y Muay Thai con Walter Bonati y Gastón «Tonga» Silva, campeón sudamericano FFG en 2025, y MMA y Wrestling con Tapa Team, el equipo que funciona en el club desde 2025. Recibe desde principiantes hasta competidores, y las 2 primeras clases son gratis.',
+      p1: 'Bonati Fight Club es una academia de deportes de combate en Godoy Cruz, Mendoza, fundada en 2010 por Walter Bonati. Está en Balcarce 230 y da clases de lunes a viernes, con turnos de mañana, tarde y noche. Enseña K1 Kickboxing y Muay Thai con Walter Bonati y Gastón «Tonga» Silva, campeón sudamericano FFG en 2025, y MMA, Jiu-jitsu y Wrestling con Tapa Team, el equipo que funciona en el club desde 2025. Recibe desde principiantes hasta competidores, y las 2 primeras clases son gratis.',
       p2: 'En la cuarentena de 2020 siguió entrenando con protocolo sanitario, y <a href="https://www.elsol.com.ar/el-sol/las-artes-marciales-vuelven-a-las-raices-durante-la-cuarentena/" target="_blank" rel="noopener">el diario El Sol</a> la incluyó en su nota sobre las academias de artes marciales de Mendoza.',
       quote: 'Aquí en Bonati prevalece la decisión de hacer las cosas.',
       quoteBy: 'Walter Bonati · Head Coach',
@@ -91,7 +98,7 @@ const BFC_I18N = {
         { y: '2010', t: 'Fundación', d: 'Walter Bonati abre las puertas del gimnasio en Godoy Cruz.' },
         { y: '2019', t: 'Primer medallero sudamericano', d: 'Gastón "Tonga" Silva trae la medalla de oro WKF.' },
         { y: '2020', t: 'Se adapta y resiste', d: 'BFC sigue entrenando en cuarentena, con protocolo sanitario, y aparece en el diario El Sol.' },
-        { y: '2025', t: 'Nace Tapa Team', d: 'Se incorpora el equipo de MMA y Wrestling dentro del gym.' },
+        { y: '2025', t: 'Nace Tapa Team', d: 'Se incorpora el equipo de MMA, Jiu-jitsu y Wrestling dentro del gym.' },
         { y: '2025', t: 'Campeón Sudamericano FFG', d: 'Gana por KO a Jonas Coelho en Brasil. El Senado de Mendoza lo distingue.' }
       ]
     },
@@ -135,8 +142,8 @@ const BFC_I18N = {
     },
     tapa: {
       eyebrow: '06 — Tapa Team',
-      title: 'Tapa Team. <b>MMA & Wrestling.</b>',
-      lead: 'El equipo de MMA y Wrestling de Bonati Fight Club. Nació en 2025 y ya compite en eventos locales y nacionales.',
+      title: 'Tapa Team. <b>MMA, Jiu-jitsu & Wrestling.</b>',
+      lead: 'El equipo de MMA, Jiu-jitsu y Wrestling de Bonati Fight Club. Nació en 2025 y ya compite en eventos locales y nacionales.',
       s1: 'Fundado', s1v: '2025',
       s2: '20:00 a 21:30', s2v: 'Lun · Mié · Vie',
       s3: 'Disciplinas', s3v: 'MMA · Jiu-jitsu · Wrestling',
@@ -185,7 +192,7 @@ const BFC_I18N = {
       q1: '¿Necesito experiencia previa para empezar?',
       a1: 'No. La mayoría de nuestros alumnos empieza desde cero. Cada clase se adapta al nivel de la persona y siempre hay un profesor corrigiendo la técnica desde el primer día.',
       q2: '¿Qué disciplinas puedo entrenar en Bonati Fight Club?',
-      a2: 'K1 Kickboxing, Muay Thai, MMA y Wrestling. El striking lo dictan Walter Bonati y Gastón «Tonga» Silva; MMA y Wrestling funcionan dentro del club a través de Tapa Team.',
+      a2: 'K1 Kickboxing, Muay Thai, MMA, Jiu-jitsu y Wrestling. El striking lo dictan Walter Bonati y Gastón «Tonga» Silva; MMA, Jiu-jitsu y Wrestling funcionan dentro del club a través de Tapa Team.',
       q3: '¿Dónde están y en qué horarios entrenan?',
       a3: 'Estamos en Balcarce 230, Godoy Cruz, Mendoza. Entrenamos de lunes a viernes con turnos de mañana (08:30 y 10:00), tarde (15:00, 16:30 y 17:30) y noche (19:00 y 20:30). El turno de las 22:00 es lunes, martes y jueves. Las clases duran 1 h 30, menos las de 16:30 y 22:00, que duran 1 h. MMA, Jiu-jitsu y Wrestling (Tapa Team): lunes, miércoles y viernes de 20:00 a 21:30.',
       q4: '¿Tienen clases para principiantes y para todos los niveles?',
@@ -193,7 +200,7 @@ const BFC_I18N = {
       q5: '¿Cómo me anoto para una clase de prueba?',
       a5: 'Escribinos por WhatsApp al +54 9 261 571-0531 y coordinamos el día y el horario de tu primera clase. Las 2 primeras clases son gratis.',
       q6: '¿Cuánto cuesta la cuota?',
-      a6: 'Depende de cuántos días por semana entrenes: 3, 4 o 5. Escribinos por WhatsApp indicando cuántos días querés entrenar y te enviamos el valor de tu plan.',
+      a6: 'En K1 y Muay Thai depende de cuántos días por semana entrenes: 3, 4 o 5. MMA, Jiu-jitsu y Wrestling tienen un solo plan, de 3 días. Escribinos por WhatsApp con la disciplina y los días y te enviamos el valor de tu plan.',
       q7: '¿Desde qué edad se puede entrenar?',
       a7: 'Desde los 12 años, en todas las disciplinas.',
       q8: '¿Qué tengo que llevar a la primera clase?',
@@ -222,7 +229,7 @@ const BFC_I18N = {
       formSend: 'Enviar por WhatsApp'
     },
     footer: {
-      tag: 'Academia de K1, Muay Thai, MMA y Wrestling en Balcarce 230, Godoy Cruz, Mendoza. Desde 2010.',
+      tag: 'Academia de K1, Muay Thai, MMA, Jiu-jitsu y Wrestling en Balcarce 230, Godoy Cruz, Mendoza. Desde 2010.',
       h1: 'Academia',
       h2: 'Info',
       h3: 'Seguinos',
@@ -234,17 +241,24 @@ const BFC_I18N = {
   },
 
   en: {
+    meta: { title: 'Kickboxing, Muay Thai and MMA in Godoy Cruz | Bonati Fight Club' },
+    gallery: { eyebrow: '07 — Gallery', title: 'BFC GALLERY', sub: 'Our history in pictures', hint: 'Swipe to see more' },
+    msg: {
+      cfFaltan: 'Enter your name and age to continue.', cfEdad: 'Classes are open from age 12. If you have questions, message us on WhatsApp.',
+      revFaltan: 'Enter your name and your review.', revEstrellas: 'Choose a star rating.',
+      revGracias: 'Thanks for your review! We will publish it once we check it.', revError: 'It could not be sent. Check your connection and try again.'
+    },
     nav: {
       home: 'Home', academy: 'Academy', schedule: 'Schedule', coaches: 'Coaches',
       tapa: 'Tapa Team', teens: 'Teens', contact: 'Contact', cta: 'Train now',
-      classes: 'Classes', club: 'The club', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA & Wrestling',
+      classes: 'Classes', club: 'The club', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA & Jiu-jitsu',
       history: 'History', champions: 'Champions', gallery: 'Gallery', reviews: 'Reviews',
       faq: 'FAQ', contactFull: 'Contact & location',
       trial: 'Trial class', members: 'Members'
     },
     hero: {
       location: 'Godoy Cruz · Mendoza · Argentina',
-      tag: 'K1 · Muay Thai · MMA · Wrestling',
+      tag: 'K1 · Muay Thai · MMA · Jiu-jitsu · Wrestling',
       l1: 'Bonati', l2: 'Fight', l3: 'Club',
       sub: 'K1 kickboxing, Muay Thai and MMA in Godoy Cruz, Mendoza. Since 2010. Your first 2 classes are free.',
       cta1: 'Message us on WhatsApp', cta2: 'Explore the gym', ctaTrial: 'Sign up online',
@@ -257,7 +271,7 @@ const BFC_I18N = {
       champs: 'Free trial classes'
     },
     marquee: [
-      'K1 · Muay Thai · MMA · Wrestling',
+      'K1 · Muay Thai · MMA · Jiu-jitsu · Wrestling',
       'Balcarce 230, Godoy Cruz',
       '2 free trial classes',
       'FFG South American Champion 2025',
@@ -266,10 +280,10 @@ const BFC_I18N = {
     disc: {
       eyebrow: '01 — Disciplines',
       title: 'Kickboxing, Muay Thai <b>and MMA.</b>',
-      lead: 'K1, Muay Thai, MMA and Wrestling. Groups for beginners and for competitors.',
+      lead: 'K1, Muay Thai, MMA, Jiu-jitsu and Wrestling. Groups for beginners and for competitors.',
       k1: { kicker: '8:30 am to 11 pm', name: 'K1 Kickboxing', desc: 'Punches, kicks and knees under K1 rules. Classes with Walter Bonati and Gastón "Tonga" Silva, Monday to Friday.', cta: 'See schedule' },
       mt: { kicker: '8:30 am to 11 pm', name: 'Muay Thai', desc: 'Thai boxing: fists, elbows, knees, kicks and clinch. Same coaches and schedule as K1.', cta: 'Muay Thai classes' },
-      mma: { kicker: 'Mon · Wed · Fri · 8 pm', name: 'MMA & Wrestling', desc: 'Mixed martial arts and wrestling with Tapa Team, part of the club since 2025.', cta: 'See Tapa Team' }
+      mma: { kicker: 'Mon · Wed · Fri · 8 pm', name: 'MMA, Jiu-jitsu & Wrestling', desc: 'Mixed martial arts, jiu-jitsu and wrestling with Tapa Team, part of the club since 2025.', cta: 'See Tapa Team' }
     },
     champions: {
       eyebrow: '02 — Champions',
@@ -286,7 +300,7 @@ const BFC_I18N = {
     history: {
       eyebrow: '03 — History',
       title: 'Since 2010 <b>in Godoy Cruz.</b>',
-      p1: 'Bonati Fight Club is a combat sports academy in Godoy Cruz, Mendoza, founded in 2010 by Walter Bonati. It is at Balcarce 230 and holds classes Monday to Friday, with morning, afternoon and evening slots. It teaches K1 Kickboxing and Muay Thai with Walter Bonati and Gastón "Tonga" Silva, 2025 FFG South American champion, and MMA and Wrestling with Tapa Team, the team based at the club since 2025. It welcomes everyone from beginners to competitors, and the first 2 classes are free.',
+      p1: 'Bonati Fight Club is a combat sports academy in Godoy Cruz, Mendoza, founded in 2010 by Walter Bonati. It is at Balcarce 230 and holds classes Monday to Friday, with morning, afternoon and evening slots. It teaches K1 Kickboxing and Muay Thai with Walter Bonati and Gastón "Tonga" Silva, 2025 FFG South American champion, and MMA, Jiu-jitsu and Wrestling with Tapa Team, the team based at the club since 2025. It welcomes everyone from beginners to competitors, and the first 2 classes are free.',
       p2: 'During the 2020 lockdown it kept training under health protocols, and <a href="https://www.elsol.com.ar/el-sol/las-artes-marciales-vuelven-a-las-raices-durante-la-cuarentena/" target="_blank" rel="noopener">the newspaper El Sol</a> featured it in a story on Mendoza\'s martial arts academies.',
       quote: 'At Bonati, the will to get things done prevails.',
       quoteBy: 'Walter Bonati · Head Coach',
@@ -294,7 +308,7 @@ const BFC_I18N = {
         { y: '2010', t: 'Founded',                       d: 'Walter Bonati opens the doors of the gym in Godoy Cruz.' },
         { y: '2019', t: 'First South American medal',    d: 'Gastón "Tonga" Silva brings home the WKF gold medal.' },
         { y: '2020', t: 'Adapting and resisting',        d: 'BFC keeps training through the lockdown under health protocols and is featured in El Sol.' },
-        { y: '2025', t: 'Tapa Team is born',             d: 'MMA and Wrestling team launches inside the gym.' },
+        { y: '2025', t: 'Tapa Team is born',             d: 'MMA, Jiu-jitsu and Wrestling team launches inside the gym.' },
         { y: '2025', t: 'FFG South American Champion',   d: 'Wins by KO over Jonas Coelho in Brazil. Honored by the Mendoza Senate.' }
       ]
     },
@@ -319,8 +333,8 @@ const BFC_I18N = {
     },
     tapa: {
       eyebrow: '06 — Tapa Team',
-      title: 'Tapa Team. <b>MMA & Wrestling.</b>',
-      lead: 'Bonati Fight Club\'s MMA and Wrestling team. Founded in 2025 and already competing in local and national events.',
+      title: 'Tapa Team. <b>MMA, Jiu-jitsu & Wrestling.</b>',
+      lead: 'Bonati Fight Club\'s MMA, Jiu-jitsu and Wrestling team. Founded in 2025 and already competing in local and national events.',
       s1: 'Founded', s1v: '2025',
       s2: '8:00 to 9:30 pm', s2v: 'Mon · Wed · Fri',
       s3: 'Disciplines', s3v: 'MMA · Jiu-jitsu · Wrestling',
@@ -368,7 +382,7 @@ const BFC_I18N = {
       q1: 'Do I need previous experience to start?',
       a1: 'No. Most of our students start from zero. Every class adapts to the person\u2019s level and a coach corrects your technique from day one.',
       q2: 'Which disciplines can I train at Bonati Fight Club?',
-      a2: 'K1 Kickboxing, Muay Thai, MMA and Wrestling. Striking is taught by Walter Bonati and Gast\u00f3n \u201cTonga\u201d Silva; MMA and Wrestling run inside the club through Tapa Team.',
+      a2: 'K1 Kickboxing, Muay Thai, MMA, Jiu-jitsu and Wrestling. Striking is taught by Walter Bonati and Gast\u00f3n \u201cTonga\u201d Silva; MMA, Jiu-jitsu and Wrestling run inside the club through Tapa Team.',
       q3: 'Where are you and what are your class times?',
       a3: 'We are at Balcarce 230, Godoy Cruz, Mendoza. We train Monday to Friday with morning slots (08:30 and 10:00), afternoon (15:00, 16:30 and 17:30) and evening (19:00 and 20:30). The 22:00 slot runs Monday, Tuesday and Thursday. Classes last 1 h 30, except 16:30 and 22:00, which last 1 h. MMA, Jiu-jitsu and Wrestling (Tapa Team): Monday, Wednesday and Friday from 20:00 to 21:30.',
       q4: 'Do you have classes for beginners and all levels?',
@@ -376,7 +390,7 @@ const BFC_I18N = {
       q5: 'How do I book a trial class?',
       a5: 'Message us on WhatsApp at +54 9 261 571-0531 and we will set the day and time of your first class. Your first 2 classes are free.',
       q6: 'How much is the monthly fee?',
-      a6: 'It depends on how many days a week you train: 3, 4 or 5. Message us on WhatsApp with the number of days you want to train and we will send you the price of your plan.',
+      a6: 'For K1 and Muay Thai it depends on how many days a week you train: 3, 4 or 5. MMA, Jiu-jitsu and Wrestling have a single 3-day plan. Message us on WhatsApp with the discipline and days and we will send you the price of your plan.',
       q7: 'From what age can I train?',
       a7: 'From age 12, in every discipline.',
       q8: 'What should I bring to my first class?',
@@ -398,7 +412,7 @@ const BFC_I18N = {
       formSend: 'Send via WhatsApp'
     },
     footer: {
-      tag: 'K1, Muay Thai, MMA and Wrestling academy at Balcarce 230, Godoy Cruz, Mendoza. Since 2010.',
+      tag: 'K1, Muay Thai, MMA, Jiu-jitsu and Wrestling academy at Balcarce 230, Godoy Cruz, Mendoza. Since 2010.',
       h1: 'Academy', h2: 'Info', h3: 'Follow us',
       copyright: '© 2026 Bonati Fight Club · Godoy Cruz, Mendoza, Argentina',
       legal: 'Legal notice', privacy: 'Privacy', cookies: 'Cookies',
@@ -408,17 +422,24 @@ const BFC_I18N = {
   },
 
   pt: {
+    meta: { title: 'Kickboxing, Muay Thai e MMA em Godoy Cruz | Bonati Fight Club' },
+    gallery: { eyebrow: '07 — Galeria', title: 'GALERIA BFC', sub: 'História em imagens', hint: 'Deslize para ver mais' },
+    msg: {
+      cfFaltan: 'Preencha seu nome e sua idade para continuar.', cfEdad: 'As aulas são a partir dos 12 anos. Se tiver dúvidas, escreva pelo WhatsApp.',
+      revFaltan: 'Preencha seu nome e sua avaliação.', revEstrellas: 'Escolha uma nota com as estrelas.',
+      revGracias: 'Obrigado pela avaliação! Vamos publicá-la assim que a revisarmos.', revError: 'Não foi possível enviar. Verifique sua conexão e tente de novo.'
+    },
     nav: {
       home: 'Início', academy: 'Academia', schedule: 'Horários', coaches: 'Professores',
       tapa: 'Tapa Team', teens: 'Adolescentes', contact: 'Contato', cta: 'Treinar agora',
-      classes: 'Aulas', club: 'O clube', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA e Wrestling',
+      classes: 'Aulas', club: 'O clube', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA e Jiu-jitsu',
       history: 'História', champions: 'Campeões', gallery: 'Galeria', reviews: 'Avaliações',
       faq: 'Perguntas frequentes', contactFull: 'Contato e localização',
       trial: 'Aula experimental', members: 'Sócios'
     },
     hero: {
       location: 'Godoy Cruz · Mendoza · Argentina',
-      tag: 'K1 · Muay Thai · MMA · Wrestling',
+      tag: 'K1 · Muay Thai · MMA · Jiu-jitsu · Wrestling',
       l1: 'Bonati', l2: 'Fight', l3: 'Club',
       sub: 'Kickboxing K1, Muay Thai e MMA em Godoy Cruz, Mendoza. Desde 2010. As 2 primeiras aulas são grátis.',
       cta1: 'Combinar pelo WhatsApp', cta2: 'Conhecer a academia', ctaTrial: 'Inscrever-me online',
@@ -431,7 +452,7 @@ const BFC_I18N = {
       champs: 'Aulas experimentais grátis'
     },
     marquee: [
-      'K1 · Muay Thai · MMA · Wrestling',
+      'K1 · Muay Thai · MMA · Jiu-jitsu · Wrestling',
       'Balcarce 230, Godoy Cruz',
       '2 aulas experimentais grátis',
       'Campeão Sul-Americano FFG 2025',
@@ -440,10 +461,10 @@ const BFC_I18N = {
     disc: {
       eyebrow: '01 — Modalidades',
       title: 'Kickboxing, Muay Thai <b>e MMA.</b>',
-      lead: 'K1, Muay Thai, MMA e Wrestling. Turmas para quem está começando e para quem compete.',
+      lead: 'K1, Muay Thai, MMA, Jiu-jitsu e Wrestling. Turmas para quem está começando e para quem compete.',
       k1: { kicker: '08h30 às 23h', name: 'K1 Kickboxing', desc: 'Socos, chutes e joelhadas com regras K1. Aulas com Walter Bonati e Gastón "Tonga" Silva, de segunda a sexta.', cta: 'Ver horários' },
       mt: { kicker: '08h30 às 23h', name: 'Muay Thai', desc: 'Boxe tailandês: punhos, cotovelos, joelhos, chutes e clinch. Mesmos professores e horários do K1.', cta: 'Aulas de Muay Thai' },
-      mma: { kicker: 'Seg · Qua · Sex · 20h', name: 'MMA & Wrestling', desc: 'Artes marciais mistas e luta com o Tapa Team, no clube desde 2025.', cta: 'Ver Tapa Team' }
+      mma: { kicker: 'Seg · Qua · Sex · 20h', name: 'MMA, Jiu-jitsu & Wrestling', desc: 'Artes marciais mistas, jiu-jitsu e luta com o Tapa Team, no clube desde 2025.', cta: 'Ver Tapa Team' }
     },
     champions: {
       eyebrow: '02 — Campeões',
@@ -460,7 +481,7 @@ const BFC_I18N = {
     history: {
       eyebrow: '03 — História',
       title: 'Desde 2010 <b>em Godoy Cruz.</b>',
-      p1: 'Bonati Fight Club é uma academia de esportes de combate em Godoy Cruz, Mendoza, fundada em 2010 por Walter Bonati. Fica na Balcarce 230 e tem aulas de segunda a sexta, com turnos de manhã, tarde e noite. Ensina K1 Kickboxing e Muay Thai com Walter Bonati e Gastón "Tonga" Silva, campeão sul-americano FFG em 2025, e MMA e Wrestling com o Tapa Team, a equipe que funciona no clube desde 2025. Recebe de iniciantes a competidores, e as 2 primeiras aulas são grátis.',
+      p1: 'Bonati Fight Club é uma academia de esportes de combate em Godoy Cruz, Mendoza, fundada em 2010 por Walter Bonati. Fica na Balcarce 230 e tem aulas de segunda a sexta, com turnos de manhã, tarde e noite. Ensina K1 Kickboxing e Muay Thai com Walter Bonati e Gastón "Tonga" Silva, campeão sul-americano FFG em 2025, e MMA, Jiu-jitsu e Wrestling com o Tapa Team, a equipe que funciona no clube desde 2025. Recebe de iniciantes a competidores, e as 2 primeiras aulas são grátis.',
       p2: 'Na quarentena de 2020 continuou treinando com protocolo sanitário, e <a href="https://www.elsol.com.ar/el-sol/las-artes-marciales-vuelven-a-las-raices-durante-la-cuarentena/" target="_blank" rel="noopener">o jornal El Sol</a> a incluiu em sua matéria sobre as academias de artes marciais de Mendoza.',
       quote: 'Aqui em Bonati prevalece a decisão de fazer as coisas.',
       quoteBy: 'Walter Bonati · Head Coach',
@@ -468,7 +489,7 @@ const BFC_I18N = {
         { y: '2010', t: 'Fundação',                        d: 'Walter Bonati abre as portas da academia em Godoy Cruz.' },
         { y: '2019', t: 'Primeira medalha sul-americana', d: 'Gastón "Tonga" Silva conquista o ouro na WKF.' },
         { y: '2020', t: 'Adapta-se e resiste',             d: 'BFC segue treinando na quarentena, com protocolo sanitário, e aparece no jornal El Sol.' },
-        { y: '2025', t: 'Nasce o Tapa Team',               d: 'Time de MMA e Wrestling entra na academia.' },
+        { y: '2025', t: 'Nasce o Tapa Team',               d: 'Time de MMA, Jiu-jitsu e Wrestling entra na academia.' },
         { y: '2025', t: 'Campeão Sul-Americano FFG',       d: 'Vence Jonas Coelho por KO no Brasil. Homenageado pelo Senado de Mendoza.' }
       ]
     },
@@ -493,8 +514,8 @@ const BFC_I18N = {
     },
     tapa: {
       eyebrow: '06 — Tapa Team',
-      title: 'Tapa Team. <b>MMA & Wrestling.</b>',
-      lead: 'A equipe de MMA e Wrestling do Bonati Fight Club. Nasceu em 2025 e já compete em eventos locais e nacionais.',
+      title: 'Tapa Team. <b>MMA, Jiu-jitsu & Wrestling.</b>',
+      lead: 'A equipe de MMA, Jiu-jitsu e Wrestling do Bonati Fight Club. Nasceu em 2025 e já compete em eventos locais e nacionais.',
       s1: 'Fundado', s1v: '2025',
       s2: '20h às 21h30', s2v: 'Seg · Qua · Sex',
       s3: 'Modalidades', s3v: 'MMA · Jiu-jitsu · Wrestling',
@@ -542,7 +563,7 @@ const BFC_I18N = {
       q1: 'Preciso de experiência prévia para começar?',
       a1: 'Não. A maioria dos nossos alunos começa do zero. Cada aula se adapta ao nível da pessoa e há sempre um professor corrigindo a técnica desde o primeiro dia.',
       q2: 'Quais modalidades posso treinar no Bonati Fight Club?',
-      a2: 'K1 Kickboxing, Muay Thai, MMA e Wrestling. O striking é ministrado por Walter Bonati e Gastón «Tonga» Silva; MMA e Wrestling funcionam dentro do clube através do Tapa Team.',
+      a2: 'K1 Kickboxing, Muay Thai, MMA, Jiu-jitsu e Wrestling. O striking é ministrado por Walter Bonati e Gastón «Tonga» Silva; MMA, Jiu-jitsu e Wrestling funcionam dentro do clube através do Tapa Team.',
       q3: 'Onde ficam e quais são os horários?',
       a3: 'Estamos na Balcarce 230, Godoy Cruz, Mendoza. Treinamos de segunda a sexta com turnos de manhã (08:30 e 10:00), tarde (15:00, 16:30 e 17:30) e noite (19:00 e 20:30). O turno das 22:00 é segunda, terça e quinta. As aulas duram 1h30, menos as das 16:30 e 22:00, que duram 1h. MMA, Jiu-jitsu e Wrestling (Tapa Team): segunda, quarta e sexta das 20:00 às 21:30.',
       q4: 'Têm aulas para iniciantes e para todos os níveis?',
@@ -550,7 +571,7 @@ const BFC_I18N = {
       q5: 'Como marco uma aula experimental?',
       a5: 'Fale conosco no WhatsApp pelo +54 9 261 571-0531 e combinamos o dia e o horário da sua primeira aula. As 2 primeiras aulas são grátis.',
       q6: 'Quanto custa a mensalidade?',
-      a6: 'Depende de quantos dias por semana você treina: 3, 4 ou 5. Escreva para nós no WhatsApp informando quantos dias quer treinar e enviaremos o valor do seu plano.',
+      a6: 'No K1 e no Muay Thai depende de quantos dias por semana você treina: 3, 4 ou 5. MMA, Jiu-jitsu e Wrestling têm um único plano, de 3 dias. Escreva para nós no WhatsApp com a modalidade e os dias e enviaremos o valor do seu plano.',
       q7: 'A partir de que idade posso treinar?',
       a7: 'A partir dos 12 anos, em todas as modalidades.',
       q8: 'O que preciso levar na primeira aula?',
@@ -572,7 +593,7 @@ const BFC_I18N = {
       formSend: 'Enviar pelo WhatsApp'
     },
     footer: {
-      tag: 'Academia de K1, Muay Thai, MMA e Wrestling na Balcarce 230, Godoy Cruz, Mendoza. Desde 2010.',
+      tag: 'Academia de K1, Muay Thai, MMA, Jiu-jitsu e Wrestling na Balcarce 230, Godoy Cruz, Mendoza. Desde 2010.',
       h1: 'Academia', h2: 'Info', h3: 'Siga',
       copyright: '© 2026 Bonati Fight Club · Godoy Cruz, Mendoza, Argentina',
       legal: 'Aviso legal', privacy: 'Privacidade', cookies: 'Cookies',
@@ -595,6 +616,7 @@ const BFC_I18N = {
     const dict = BFC_I18N[lang] || BFC_I18N.es;
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
+    if (dict.meta) document.title = dict.meta.title;
 
     // Text nodes
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -689,5 +711,6 @@ const BFC_I18N = {
 
   // Expose
   window.BFC = window.BFC || {};
-  window.BFC.i18n = { setLang, get: () => document.documentElement.dataset.lang, dict: BFC_I18N };
+  window.BFC.i18n = { setLang, get: () => document.documentElement.dataset.lang,
+    msg: k => (BFC_I18N[document.documentElement.dataset.lang] || BFC_I18N.es).msg[k], dict: BFC_I18N };
 })();

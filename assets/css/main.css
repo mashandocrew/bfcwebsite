@@ -929,6 +929,11 @@ h1, h2, h3, h4, h5 { font-family: var(--ff-display); line-height: 1; letter-spac
   font-size: var(--fs-base);
   line-height: 1.4;
 }
+@media (max-width: 480px) {
+  .title-line { gap: 0.8rem; }
+  .title-line .title-year { min-width: 44px; }
+  .title-line .title-belt { letter-spacing: 0.08em; }
+}
 .title-belt {
   font-size: var(--fs-xs);
   letter-spacing: 0.2em;
@@ -1115,7 +1120,7 @@ h1, h2, h3, h4, h5 { font-family: var(--ff-display); line-height: 1; letter-spac
 .prof-card:hover .prof-photo img { transform: scale(1.06); filter: grayscale(0%); }
 .prof-photo::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(10,10,10,0.85) 100%);
+  background: linear-gradient(180deg, transparent 30%, rgba(10,10,10,0.92) 66%, rgba(10,10,10,0.95) 100%);
 }
 .prof-name-overlay {
   position: absolute;
@@ -2155,6 +2160,7 @@ h1, h2, h3, h4, h5 { font-family: var(--ff-display); line-height: 1; letter-spac
 .rev-star-btn.is-lit { color: var(--bfc-red); }
 
 .review-form-field { margin-bottom: 16px; }
+.review-form-lbl { display: block; margin-bottom: 0.4rem; font-size: var(--fs-sm); color: var(--bfc-bone); }
 #revForm { display: flex; flex-direction: column; gap: 0; text-align: left; }
 #revForm input,
 #revForm textarea,

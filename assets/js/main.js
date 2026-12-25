@@ -177,7 +177,15 @@
           if (!f.value.trim()) f.style.borderBottomColor = 'var(--bfc-red)';
         });
         const fb = document.getElementById('cfFeedback');
-        if (fb) { fb.textContent = 'Completá tu nombre y edad para continuar.'; fb.hidden = false; }
+        if (fb) { fb.textContent = window.BFC.i18n.msg('cfFaltan'); fb.hidden = false; }
+        return;
+      }
+
+      if (Number(age) < 12) {
+        form.elements.age.style.borderBottomColor = 'var(--bfc-red)';
+        const fb = document.getElementById('cfFeedback');
+        if (fb) { fb.textContent = window.BFC.i18n.msg('cfEdad'); fb.hidden = false; }
+        form.elements.age.focus();
         return;
       }
 
