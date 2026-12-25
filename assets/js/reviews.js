@@ -292,8 +292,8 @@
       var nombre = document.getElementById('revName').value.trim();
       var texto  = document.getElementById('revText').value.trim();
 
-      if (!nombre || !texto) { showFeedback('Completá tu nombre y reseña.', 'error'); return; }
-      if (!selectedRating)   { showFeedback('Elegí una calificación con las estrellas.', 'error'); return; }
+      if (!nombre || !texto) { showFeedback(window.BFC.i18n.msg('revFaltan'), 'error'); return; }
+      if (!selectedRating)   { showFeedback(window.BFC.i18n.msg('revEstrellas'), 'error'); return; }
 
       var discEl = document.querySelector('input[name="revDiscipline"]:checked');
       var row = {
@@ -311,7 +311,7 @@
       var mine = { nombre: nombre, texto: texto, rating: rating, created_at: null, source: 'pending', disciplina: row.discipline };
       var before = currentList();
       renderReviews([mine].concat(before));
-      showFeedback('¡Gracias por tu reseña! La publicamos apenas la revisemos.', 'success');
+      showFeedback(window.BFC.i18n.msg('revGracias'), 'success');
       form.reset();
       selectedRating = 0;
       updateStarUI(document.querySelectorAll('#revStarPicker .rev-star-btn'), 0);
@@ -344,7 +344,7 @@
         selectedRating = rating;
         updateStarUI(document.querySelectorAll('#revStarPicker .rev-star-btn'), rating);
         if (gBtn) gBtn.hidden = true;
-        showFeedback('No se pudo enviar. Revisá tu conexión e intentá de nuevo.', 'error');
+        showFeedback(window.BFC.i18n.msg('revError'), 'error');
       } finally {
         submitB.disabled = false;
       }
