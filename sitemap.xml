@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bonatifightclub.com.ar/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -29,5 +30,15 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bonatifightclub.com.ar/gimnasio/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-entrenando.webp</image:loc></image:image>
+    <image:image><image:loc>https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-sala.webp</image:loc></image:image>
+    <image:image><image:loc>https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-dominadas.webp</image:loc></image:image>
+    <image:image><image:loc>https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-cardio.webp</image:loc></image:image>
   </url>
 </urlset>

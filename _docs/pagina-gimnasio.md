@@ -1,7 +1,6 @@
-# Página del gimnasio (armada, oculta)
+# Página del gimnasio
 
-Está en `/gimnasio/`: no tiene enlaces, no figura en el sitemap y lleva `noindex`. Quien tenga la dirección la puede abrir.
-Se termina en la semana del 2026-12-28, con las fotos (Joaquín, 2026-12-25). La web no muestra precios.
+Está en `/gimnasio/`, con enlaces en el menú, el pie, la tarjeta 04 de Disciplinas y el sitemap. La web no muestra precios.
 
 ## Datos confirmados (Joaquín, 2026-12-29)
 
@@ -18,12 +17,6 @@ Originales en el Drive de Joaquín, carpeta «Fotos gimnasio 2026-12-28».
 - Fotos: `gimnasio-godoy-cruz-sala` (4925), `-dominadas` (4938) y `-cardio` (4931). La 4929 no se usó: hay dos personas de fondo.
 - Equipamiento sumado por lo que se ve: barra de dominadas, barras y discos, air bike, bicicletas, cinta curva, pesas rusas, cajones, bandas y colchonetas.
 
-## Falta
+## Publicada
 
-- El visto bueno de Joaquín a la vista previa.
-
-## Para publicarla
-
-1. Quitar el `noindex` y el comentario del `<head>`. El JSON-LD ya está.
-2. Sumarla a `sitemap.xml` (con sus imágenes), al menú y al pie de todas las páginas, y como tarjeta en Disciplinas de la portada.
-3. Pedir la indexación en Search Console y Bing.
+El 2026-12-29, con el OK de Joaquín, que confirmó que la persona de las dominadas acepta aparecer. Si algún día pide salir: cambiar el video, su primer cuadro (`-entrenando`) y la foto `-dominadas`.
