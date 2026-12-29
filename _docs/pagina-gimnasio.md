@@ -17,7 +17,6 @@ Originales en el Drive de Joaquín, carpeta «Fotos gimnasio 2026-12-28».
 - Fotos: `gimnasio-godoy-cruz-sala` (4925), `-dominadas` (4938) y `-cardio` (4931). La 4929 no se usó: hay dos personas de fondo.
 - Equipamiento sumado por lo que se ve: barra de dominadas, barras y discos, air bike, bicicletas, cinta curva, pesas rusas, cajones, bandas y colchonetas.
 
-## Falta
+## Publicada
 
-- Confirmar que la persona de las dominadas acepta aparecer. Si no acepta: cambiar el video, su primer cuadro (`-entrenando`) y la foto `-dominadas` por tomas de la sala.
-- Pedir la indexación en Search Console y Bing al publicar.
+El 2026-12-29, con el OK de Joaquín, que confirmó que la persona de las dominadas acepta aparecer. Si algún día pide salir: cambiar el video, su primer cuadro (`-entrenando`) y la foto `-dominadas`.
