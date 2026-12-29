@@ -19,7 +19,7 @@ const BFC_I18N = {
       schedule: 'Horarios',
       coaches: 'Profesores',
       tapa: 'Tapa Team',
-      teens: 'Adolescentes',
+      teens: 'Adolescentes', gym: 'Gimnasio',
       classes: 'Clases', club: 'El club', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA y Jiu-jitsu',
       history: 'Historia', champions: 'Campeones', gallery: 'Galería', reviews: 'Reseñas',
       faq: 'Preguntas frecuentes', contactFull: 'Contacto y ubicación',
@@ -73,7 +73,8 @@ const BFC_I18N = {
         name: 'MMA, Jiu-jitsu & Wrestling',
         desc: 'Artes marciales mixtas, jiu-jitsu y lucha con Tapa Team, en el club desde 2025.',
         cta: 'Ver Tapa Team'
-      }
+      },
+      gym: { kicker: 'Uso libre · Desde las 08:30', name: 'Gimnasio', desc: 'Pesas, máquinas y cardio, sin turnos. Vení solo al gimnasio o combinalo con tus clases.', cta: 'Conocer el gimnasio' }
     },
     champions: {
       eyebrow: '02 — Campeones',
@@ -250,7 +251,7 @@ const BFC_I18N = {
     },
     nav: {
       home: 'Home', academy: 'Academy', schedule: 'Schedule', coaches: 'Coaches',
-      tapa: 'Tapa Team', teens: 'Teens', contact: 'Contact', cta: 'Train now',
+      tapa: 'Tapa Team', teens: 'Teens', gym: 'Gym', contact: 'Contact', cta: 'Train now',
       classes: 'Classes', club: 'The club', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA & Jiu-jitsu',
       history: 'History', champions: 'Champions', gallery: 'Gallery', reviews: 'Reviews',
       faq: 'FAQ', contactFull: 'Contact & location',
@@ -283,7 +284,8 @@ const BFC_I18N = {
       lead: 'K1, Muay Thai, MMA, Jiu-jitsu and Wrestling. Groups for beginners and for competitors.',
       k1: { kicker: '8:30 am to 11 pm', name: 'K1 Kickboxing', desc: 'Punches, kicks and knees under K1 rules. Classes with Walter Bonati and Gastón "Tonga" Silva, Monday to Friday.', cta: 'See schedule' },
       mt: { kicker: '8:30 am to 11 pm', name: 'Muay Thai', desc: 'Thai boxing: fists, elbows, knees, kicks and clinch. Same coaches and schedule as K1.', cta: 'Muay Thai classes' },
-      mma: { kicker: 'Mon · Wed · Fri · 8 pm', name: 'MMA, Jiu-jitsu & Wrestling', desc: 'Mixed martial arts, jiu-jitsu and wrestling with Tapa Team, part of the club since 2025.', cta: 'See Tapa Team' }
+      mma: { kicker: 'Mon · Wed · Fri · 8 pm', name: 'MMA, Jiu-jitsu & Wrestling', desc: 'Mixed martial arts, jiu-jitsu and wrestling with Tapa Team, part of the club since 2025.', cta: 'See Tapa Team' },
+      gym: { kicker: 'Open gym · From 8:30 am', name: 'Gym', desc: 'Weights, machines and cardio, no set class times. Use the gym on its own or combine it with your classes.', cta: 'See the gym (Spanish)' }
     },
     champions: {
       eyebrow: '02 — Champions',
@@ -431,7 +433,7 @@ const BFC_I18N = {
     },
     nav: {
       home: 'Início', academy: 'Academia', schedule: 'Horários', coaches: 'Professores',
-      tapa: 'Tapa Team', teens: 'Adolescentes', contact: 'Contato', cta: 'Treinar agora',
+      tapa: 'Tapa Team', teens: 'Adolescentes', gym: 'Musculação', contact: 'Contato', cta: 'Treinar agora',
       classes: 'Aulas', club: 'O clube', k1: 'K1 Kickboxing', mt: 'Muay Thai', mma: 'MMA e Jiu-jitsu',
       history: 'História', champions: 'Campeões', gallery: 'Galeria', reviews: 'Avaliações',
       faq: 'Perguntas frequentes', contactFull: 'Contato e localização',
@@ -464,7 +466,8 @@ const BFC_I18N = {
       lead: 'K1, Muay Thai, MMA, Jiu-jitsu e Wrestling. Turmas para quem está começando e para quem compete.',
       k1: { kicker: '08h30 às 23h', name: 'K1 Kickboxing', desc: 'Socos, chutes e joelhadas com regras K1. Aulas com Walter Bonati e Gastón "Tonga" Silva, de segunda a sexta.', cta: 'Ver horários' },
       mt: { kicker: '08h30 às 23h', name: 'Muay Thai', desc: 'Boxe tailandês: punhos, cotovelos, joelhos, chutes e clinch. Mesmos professores e horários do K1.', cta: 'Aulas de Muay Thai' },
-      mma: { kicker: 'Seg · Qua · Sex · 20h', name: 'MMA, Jiu-jitsu & Wrestling', desc: 'Artes marciais mistas, jiu-jitsu e luta com o Tapa Team, no clube desde 2025.', cta: 'Ver Tapa Team' }
+      mma: { kicker: 'Seg · Qua · Sex · 20h', name: 'MMA, Jiu-jitsu & Wrestling', desc: 'Artes marciais mistas, jiu-jitsu e luta com o Tapa Team, no clube desde 2025.', cta: 'Ver Tapa Team' },
+      gym: { kicker: 'Uso livre · A partir das 08h30', name: 'Musculação', desc: 'Pesos, máquinas e cardio, sem horário marcado. Venha só para a musculação ou combine com as suas aulas.', cta: 'Conhecer a sala (em espanhol)' }
     },
     champions: {
       eyebrow: '02 — Campeões',
