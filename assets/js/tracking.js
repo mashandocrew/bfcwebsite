@@ -13,8 +13,9 @@
     window.gtag('event', name, params);
   }
 
-  /* Línea de negocio (dimensión personalizada `linea`): K1 o MMA, según el texto prellenado */
+  /* Línea de negocio (dimensión personalizada `linea`): K1 o MMA, según el texto prellenado; Gimnasio para la sala */
   function linea(text) {
+    if (/gimnasio/i.test(text)) return 'Gimnasio';
     if (/MMA|Wrestling/i.test(text)) return 'MMA';
     if (/K1|Muay/i.test(text)) return 'K1';
     return 'sin_especificar';
