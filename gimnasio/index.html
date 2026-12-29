@@ -12,8 +12,8 @@
     if (/(^|\.)bonatifightclub\.com\.ar$/.test(location.hostname)) gtag('config', 'G-04MT2XNK8L');
   </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- PÁGINA OCULTA (2026-12-25): sin enlaces, fuera del sitemap y con noindex hasta que estén las fotos
-     y el video. Pasos para publicarla: _docs/pagina-gimnasio.md -->
+<!-- PÁGINA OCULTA (2026-12-25): sin enlaces, fuera del sitemap y con noindex hasta que Joaquín
+     apruebe la vista previa. Pasos para publicarla: _docs/pagina-gimnasio.md -->
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#0A0A0A" />
 <title>Gimnasio en Godoy Cruz, Mendoza | Bonati Fight Club</title>
@@ -25,10 +25,12 @@
 <meta property="og:url" content="https://bonatifightclub.com.ar/gimnasio/" />
 <meta property="og:title" content="Gimnasio en Godoy Cruz, Mendoza | Bonati Fight Club" />
 <meta property="og:description" content="Gimnasio de uso libre en Balcarce 230, Godoy Cruz. De lunes a viernes desde las 8:30, sin turnos y con 2 clases de prueba gratis." />
-<meta property="og:image" content="https://bonatifightclub.com.ar/assets/images/gimnasio-2.webp" />
-<meta property="og:image:alt" content="Entrada de Bonati Fight Club en Balcarce 230, Godoy Cruz" />
+<meta property="og:image" content="https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-sala-og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sala del gimnasio de Bonati Fight Club en Godoy Cruz, con jaulas, bancos, poleas y piso de goma" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://bonatifightclub.com.ar/assets/images/gimnasio-2.webp" />
+<meta name="twitter:image" content="https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-sala-og.jpg" />
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16.png?v=3">
 <link rel="apple-touch-icon" href="../assets/images/favicon-apple-touch.png?v=3">
@@ -75,7 +77,10 @@
           "opens": "08:30",
           "closes": "22:00"
         }
-      ]
+      ],
+      "image": {
+        "@id": "https://bonatifightclub.com.ar/gimnasio/#sala-foto"
+      }
     },
     {
       "@type": "WebPage",
@@ -92,7 +97,37 @@
       },
       "breadcrumb": {
         "@id": "https://bonatifightclub.com.ar/gimnasio/#breadcrumb"
-      }
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-sala.webp",
+        "contentUrl": "https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-sala.webp",
+        "width": 1920,
+        "height": 1080,
+        "caption": "Sala del gimnasio de Bonati Fight Club en Godoy Cruz, con jaulas, bancos, poleas y piso de goma",
+        "@id": "https://bonatifightclub.com.ar/gimnasio/#sala-foto"
+      },
+      "image": [
+        {
+          "@id": "https://bonatifightclub.com.ar/gimnasio/#sala-foto"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-dominadas.webp",
+          "contentUrl": "https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-dominadas.webp",
+          "width": 1920,
+          "height": 1080,
+          "caption": "Dominadas en la jaula del gimnasio de Bonati Fight Club"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-cardio.webp",
+          "contentUrl": "https://bonatifightclub.com.ar/assets/images/gimnasio-godoy-cruz-cardio.webp",
+          "width": 1200,
+          "height": 675,
+          "caption": "Zona de cardio con bicicletas, air bike y cinta curva"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -133,6 +168,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "De 8:30 a 23:00 los lunes, martes y jueves, y de 8:30 a 22:00 los miércoles y viernes. No hay turnos: venís cuando te quede bien, una vez por día."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué equipamiento hay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Racks y jaulas, press de banca, mancuernas, barras y discos, poleas, máquina de cuádriceps, remo, air bike, bicicletas, cinta curva, pelotas medicinales, pesas rusas y un patio para pasadas."
           }
         },
         {
@@ -208,42 +251,57 @@
     .lp-facts dd { margin-bottom: 0.8rem; }
     .lp-ctas .btn { width: 100%; justify-content: center; }
   }
-  .gym-hero { position: relative; min-height: min(86vh, 820px); display: flex; align-items: flex-end; overflow: hidden; }
-  .gym-hero picture, .gym-hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .gym-hero picture img { object-fit: cover; object-position: center 35%; filter: grayscale(35%); }
-  .gym-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.6) 45%, #0A0A0A 100%); }
+  .gym-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--bfc-black); }
+  body:has(.cierre-barra) .gym-hero { min-height: calc(100svh - 7.5rem); }
+  .gym-hero picture, .gym-hero picture img, .gym-video { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gym-hero picture img, .gym-video { object-fit: cover; object-position: center; }
+  .gym-video { height: calc(100% - 2px); opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+  .gym-video.listo { opacity: 1; }
+  .gym-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.15) 26%, rgba(10,10,10,0.35) 50%, rgba(10,10,10,0.86) 80%, #0A0A0A 100%), linear-gradient(90deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0) 65%); }
+  .gym-pausa { position: absolute; z-index: 2; right: max(var(--container-pad), calc((100vw - 1200px) / 2 + var(--container-pad))); bottom: 3rem; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 1rem; background: rgba(10,10,10,0.72); border: 1px solid rgba(245,240,232,0.45); color: var(--bfc-bone); font: 500 var(--fs-sm)/1 var(--ff-body, inherit); cursor: pointer; }
+  .gym-pausa[hidden] { display: none; }
+  .gym-pausa:hover { border-color: var(--bfc-bone); }
+  .gym-pausa-ico { width: 10px; height: 12px; border: solid currentColor; border-width: 0 3px; }
+  .gym-pausa.en-pausa .gym-pausa-ico { width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
   .gym-in { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: calc(var(--nav-h) + 3rem) var(--container-pad) 3rem; }
-  .gym-in h1 { font-family: var(--ff-display); font-size: var(--fs-2xl); line-height: 0.92; color: var(--bfc-bone); max-width: 12ch; }
-  .gym-in h1 b { color: var(--bfc-red); }
-  .gym-in .lp-lead { max-width: 46ch; }
+  .gym-in h1 { font-family: var(--ff-display); font-size: clamp(3.2rem, 17vw, 7.5rem); line-height: 0.9; color: var(--bfc-bone); }
+  .gym-in h1 b { font-weight: inherit; display: block; }
+  .gym-in .lp-lead { max-width: 44ch; font-size: var(--fs-md); color: var(--bfc-bone); }
+  .gym-in .lp-crumbs { margin-bottom: 1rem; color: var(--bfc-bone); }
+  .gym-in .lp-crumbs a { color: var(--bfc-bone); }
   .gym-wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--container-pad); }
   .gym-datos { display: grid; grid-template-columns: repeat(3, 1fr); border-block: var(--border-hair); }
   .gym-datos > div { padding: 2rem 1.5rem; border-left: var(--border-hair); }
   .gym-datos > div:first-child { border-left: 0; padding-left: 0; }
   .gym-datos dt { font-family: var(--ff-display); font-size: var(--fs-lg); letter-spacing: 0.02em; color: var(--bfc-bone); }
   .gym-datos dd { margin: 0.35rem 0 0; color: var(--bfc-bone-dim); line-height: 1.55; }
-  .gym-fotos { display: grid; grid-template-columns: 2fr 1fr; grid-auto-rows: 260px; gap: 1rem; }
-  .gym-fotos figure { margin: 0; overflow: hidden; background: var(--bfc-black-700); border: var(--border-hair); display: flex; align-items: flex-end; padding: 1.25rem; color: var(--bfc-bone-dim); font-size: var(--fs-sm); }
+  .gym-fotos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); aspect-ratio: 1200 / 560; gap: 1rem; }
+  .gym-fotos figure { position: relative; margin: 0; min-height: 0; overflow: hidden; background: var(--bfc-black-700); }
   .gym-fotos figure:first-child { grid-row: span 2; }
-  .gym-fotos figure:has(img) { padding: 0; }
+  .gym-fotos picture { display: block; position: absolute; inset: 0; }
   .gym-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gym-fotos figcaption { position: absolute; inset: auto 0 0 0; padding: 3rem 1.25rem 1rem; background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.88) 70%); color: var(--bfc-bone); font-size: var(--fs-sm); font-weight: 500; }
   .gym-horas { margin: 0; }
   .gym-horas > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 1.1rem 0; border-top: var(--border-hair); }
   .gym-horas > div:last-child { border-bottom: var(--border-hair); }
   .gym-horas dt { color: var(--bfc-bone-dim); }
   .gym-horas dd { margin: 0; font-family: var(--ff-display); font-size: var(--fs-lg); letter-spacing: 0.02em; color: var(--bfc-bone); }
-  .gym-equipo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(245,240,232,0.12); border: var(--border-hair); }
-  .gym-equipo li { background: var(--bfc-black); padding: 1.75rem 1.25rem; font-family: var(--ff-display); font-size: var(--fs-md); letter-spacing: 0.02em; line-height: 1.1; color: var(--bfc-bone); }
+  .gym-equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+  .gym-equipo h3 { font-family: var(--ff-display); font-size: var(--fs-lg); letter-spacing: 0.02em; line-height: 1; color: var(--bfc-bone); padding-bottom: 0.9rem; border-bottom: 2px solid var(--bfc-red); }
+  .gym-equipo ul { list-style: none; margin: 0; padding: 0; }
+  .gym-equipo li { padding: 0.85rem 0; border-bottom: var(--border-hair); font-size: var(--fs-base); line-height: 1.4; color: var(--bfc-bone-dim); }
   .gym-cierre { padding: 4rem 0 5rem; }
-  .gym-cierre h2 { font-family: var(--ff-display); font-size: var(--fs-xl); color: var(--bfc-bone); max-width: 18ch; line-height: 1; }
+  .gym-cierre h2 { font-family: var(--ff-display); font-size: var(--fs-xl); color: var(--bfc-bone); line-height: 1; }
   @media (max-width: 760px) {
     .gym-datos { grid-template-columns: 1fr; }
     .gym-datos > div { border-left: 0; border-top: var(--border-hair); padding: 1.25rem 0; }
     .gym-datos > div:first-child { border-top: 0; }
-    .gym-equipo { grid-template-columns: 1fr 1fr; }
-    .gym-equipo li { padding: 1.25rem 1rem; }
-    .gym-fotos { grid-template-columns: 1fr; grid-auto-rows: 240px; }
-    .gym-fotos figure:first-child { grid-row: auto; }
+    .gym-equipo { grid-template-columns: 1fr; gap: 2.25rem; }
+    .gym-fotos { grid-template-columns: 1fr; grid-template-rows: none; aspect-ratio: auto; }
+    .gym-fotos figure, .gym-fotos figure:first-child { grid-row: auto; aspect-ratio: 16 / 10; }
+    .gym-fotos figure:first-child { aspect-ratio: 1 / 1; }
+    .gym-in { padding-bottom: 5.5rem; }
+    .gym-pausa { right: auto; left: var(--container-pad); bottom: 1.5rem; }
   }
 </style>
 </head>
@@ -308,13 +366,22 @@
 
 <main>
   <section class="gym-hero">
-    <picture><source type="image/avif" srcset="../assets/images/gimnasio-2-640.avif 640w, ../assets/images/gimnasio-2.avif 1080w" sizes="100vw" /><img src="../assets/images/gimnasio-2.webp" alt="Entrada de Bonati Fight Club en Balcarce 230, Godoy Cruz" width="1080" height="1080" fetchpriority="high" /></picture>
+    <picture>
+      <source media="(max-aspect-ratio: 3/4)" type="image/avif" srcset="../assets/images/gimnasio-godoy-cruz-entrenando-vertical.avif" width="600" height="900" />
+      <source media="(max-aspect-ratio: 3/4)" type="image/webp" srcset="../assets/images/gimnasio-godoy-cruz-entrenando-vertical.webp" width="600" height="900" />
+      <source type="image/avif" srcset="../assets/images/gimnasio-godoy-cruz-entrenando-960.avif 960w, ../assets/images/gimnasio-godoy-cruz-entrenando.avif 1600w" sizes="100vw" />
+      <img src="../assets/images/gimnasio-godoy-cruz-entrenando.webp" srcset="../assets/images/gimnasio-godoy-cruz-entrenando-960.webp 960w, ../assets/images/gimnasio-godoy-cruz-entrenando.webp 1600w" sizes="100vw" alt="Peleador haciendo dominadas en la jaula del gimnasio de Bonati Fight Club, en Godoy Cruz" width="1600" height="900" fetchpriority="high" />
+    </picture>
+    <!-- Video de fondo: el script del final lo carga cuando la página ya está lista. Con ahorro de datos,
+         2G o movimiento reducido queda la foto. -->
+    <video class="gym-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
     <div class="gym-in">
       <p class="lp-crumbs"><a href="../">Bonati Fight Club</a> / Gimnasio</p>
       <h1>Gimnasio <b>en Godoy Cruz</b></h1>
       <p class="lp-lead">Entrená por tu cuenta en Balcarce 230. De lunes a viernes desde las 8:30, sin turnos. Tus 2 clases de prueba son gratis.</p>
       <div class="lp-ctas"><a href="https://wa.me/5492615710531?text=%C2%A1Hola%21%20Quiero%20coordinar%20mis%202%20clases%20de%20prueba%20en%20el%20gimnasio." target="_blank" rel="noopener" class="btn"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span>Coordinar por WhatsApp</span></a></div>
     </div>
+    <button class="gym-pausa" type="button" hidden><span class="gym-pausa-ico" aria-hidden="true"></span><span class="gym-pausa-txt">Pausar video</span></button>
   </section>
 
   <div class="gym-wrap">
@@ -326,11 +393,19 @@
 
     <section class="lp-block" id="sala" style="border-top:0">
       <h2>La sala</h2>
-      <!-- Al llegar las fotos: reemplazar el texto de cada <figure> por su <picture> (avif + webp, con alt) -->
       <div class="gym-fotos">
-        <figure>Foto 1: vista general de la sala</figure>
-        <figure>Foto 2: equipamiento en detalle</figure>
-        <figure>Foto 3: alguien entrenando</figure>
+        <figure>
+          <picture><source type="image/avif" srcset="../assets/images/gimnasio-godoy-cruz-sala-640.avif 640w, ../assets/images/gimnasio-godoy-cruz-sala-1200.avif 1200w, ../assets/images/gimnasio-godoy-cruz-sala.avif 1920w" sizes="(max-width: 760px) 94vw, 900px" /><img src="../assets/images/gimnasio-godoy-cruz-sala-1200.webp" srcset="../assets/images/gimnasio-godoy-cruz-sala-640.webp 640w, ../assets/images/gimnasio-godoy-cruz-sala-1200.webp 1200w, ../assets/images/gimnasio-godoy-cruz-sala.webp 1920w" sizes="(max-width: 760px) 94vw, 900px" alt="Sala del gimnasio de Bonati Fight Club en Godoy Cruz, con jaulas, bancos, poleas y piso de goma" width="1920" height="1080" loading="lazy" decoding="async" /></picture>
+          <figcaption>Jaulas, bancos, poleas y máquina de cuádriceps</figcaption>
+        </figure>
+        <figure>
+          <picture><source type="image/avif" srcset="../assets/images/gimnasio-godoy-cruz-dominadas-640.avif 640w, ../assets/images/gimnasio-godoy-cruz-dominadas-1200.avif 1200w, ../assets/images/gimnasio-godoy-cruz-dominadas.avif 1920w" sizes="(max-width: 760px) 94vw, 480px" /><img src="../assets/images/gimnasio-godoy-cruz-dominadas-1200.webp" srcset="../assets/images/gimnasio-godoy-cruz-dominadas-640.webp 640w, ../assets/images/gimnasio-godoy-cruz-dominadas-1200.webp 1200w, ../assets/images/gimnasio-godoy-cruz-dominadas.webp 1920w" sizes="(max-width: 760px) 94vw, 480px" alt="Dominadas en la jaula, con la camiseta de Bonati Muay Thai y MMA" width="1920" height="1080" loading="lazy" decoding="async" /></picture>
+          <figcaption>Barra de dominadas</figcaption>
+        </figure>
+        <figure>
+          <picture><source type="image/avif" srcset="../assets/images/gimnasio-godoy-cruz-cardio-640.avif 640w, ../assets/images/gimnasio-godoy-cruz-cardio.avif 1200w" sizes="(max-width: 760px) 94vw, 480px" /><img src="../assets/images/gimnasio-godoy-cruz-cardio.webp" srcset="../assets/images/gimnasio-godoy-cruz-cardio-640.webp 640w, ../assets/images/gimnasio-godoy-cruz-cardio.webp 1200w" sizes="(max-width: 760px) 94vw, 480px" alt="Zona de cardio del gimnasio con bicicletas, air bike y cinta curva" width="1200" height="675" loading="lazy" decoding="async" /></picture>
+          <figcaption>Zona de cardio</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -345,17 +420,40 @@
 
     <section class="lp-block" id="equipamiento">
       <h2>Equipamiento</h2>
-      <!-- Sumar las máquinas que se reconozcan en las fotos y los videos -->
-      <ul class="gym-equipo">
-        <li>Rack de pesas</li>
-        <li>Press de banca</li>
-        <li>Mancuernas</li>
-        <li>Polea</li>
-        <li>Máquina de cuádriceps</li>
-        <li>Máquina de remo</li>
-        <li>Pelotas medicinales</li>
-        <li>Patio para pasadas</li>
-      </ul>
+      <div class="gym-equipo">
+        <div>
+          <h3>Fuerza</h3>
+          <ul>
+            <li>Rack de pesas y jaulas</li>
+            <li>Press de banca y bancos regulables</li>
+            <li>Barra de dominadas</li>
+            <li>Mancuernas</li>
+            <li>Barras y discos</li>
+            <li>Poleas</li>
+            <li>Máquina de cuádriceps</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cardio</h3>
+          <ul>
+            <li>Máquina de remo</li>
+            <li>Air bike</li>
+            <li>Bicicletas</li>
+            <li>Cinta curva</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Funcional</h3>
+          <ul>
+            <li>Pelotas medicinales</li>
+            <li>Pesas rusas</li>
+            <li>Cajones de salto</li>
+            <li>Bandas elásticas</li>
+            <li>Colchonetas</li>
+            <li>Patio para pasadas</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="lp-block" id="preguntas">
@@ -367,6 +465,10 @@
         <div class="faq-item">
           <h3 class="faq-q">¿En qué horario puedo ir?</h3>
           <p class="faq-a">De 8:30 a 23:00 los lunes, martes y jueves, y de 8:30 a 22:00 los miércoles y viernes. No hay turnos: venís cuando te quede bien, una vez por día.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-q">¿Qué equipamiento hay?</h3>
+          <p class="faq-a">Racks y jaulas, press de banca, mancuernas, barras y discos, poleas, máquina de cuádriceps, remo, air bike, bicicletas, cinta curva, pelotas medicinales, pesas rusas y un patio para pasadas.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-q">¿Puedo ir todos los días?</h3>
@@ -434,6 +536,34 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var v = document.querySelector('.gym-video'), b = document.querySelector('.gym-pausa');
+  if (!v || !b) return;
+  var c = navigator.connection || {}, quieto = false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g$/.test(c.effectiveType || '')) return;
+  var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var cargar = function () {
+    var n = '../assets/videos/gimnasio-godoy-cruz' + (matchMedia('(max-aspect-ratio: 3/4)').matches ? '-vertical' : '');
+    v.addEventListener('playing', function () { v.classList.add('listo'); b.hidden = false; });
+    v.muted = true;
+    v.src = n + (v.canPlayType('video/mp4; codecs="av01.0.05M.08"') === 'probably' ? '.av1' : '') + '.mp4?v=1';
+    play();
+    // Fuera de pantalla no gasta batería; si la persona lo pausó, queda pausado.
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      if (quieto) return;
+      if (e[0].isIntersecting) play(); else v.pause();
+    }).observe(v);
+  };
+  b.addEventListener('click', function () {
+    quieto = !quieto;
+    if (quieto) v.pause(); else play();
+    b.classList.toggle('en-pausa', quieto);
+    b.querySelector('.gym-pausa-txt').textContent = quieto ? 'Reproducir video' : 'Pausar video';
+  });
+  if (document.readyState === 'complete') cargar(); else window.addEventListener('load', cargar);
+})();
+</script>
 <script src="../assets/js/main.js?v=11"></script>
 <script src="../assets/js/tracking.js?v=6"></script>
 </body>

@@ -10,21 +10,20 @@ Se termina en la semana del 2026-12-28, con las fotos (Joaquín, 2026-12-25). La
 - Las 2 clases de prueba gratis valen también para el gimnasio. Edad mínima: 12 años.
 - Equipamiento: rack de pesas, press de banca, mancuernas, polea, máquina de cuádriceps, máquina de remo, pelotas medicinales, patio para pasadas (no sale en las fotos) y las máquinas que se vean en el material.
 
+## Fotos y video (cargados el 2026-12-29)
+
+Originales en el Drive de Joaquín, carpeta «Fotos gimnasio 2026-12-28».
+
+- Portada: `assets/videos/gimnasio-godoy-cruz*` (13,4 s, sin audio, en bucle). Dominadas (IMG_4934) + sala (IMG_4932). AV1 y H.264; versión vertical para celular. Es fondo decorativo: carga después de la página, tiene botón de pausa y no se descarga con ahorro de datos, 2G o movimiento reducido. La foto `gimnasio-godoy-cruz-entrenando` es su primer cuadro.
+- Fotos: `gimnasio-godoy-cruz-sala` (4925), `-dominadas` (4938) y `-cardio` (4931). La 4929 no se usó: hay dos personas de fondo.
+- Equipamiento sumado por lo que se ve: barra de dominadas, barras y discos, air bike, bicicletas, cinta curva, pesas rusas, cajones, bandas y colchonetas.
+
 ## Falta
 
-- Fotos y videos: elegir el video de la portada (gigante, bien comprimido) y las fotos de la sala.
-
-## Fotos
-
-Horizontales, con la sala ordenada y las luces prendidas. Con el OK de quien aparezca; sin menores.
-
-1. Vista general de la sala, desde una esquina (también sirve para la portada de la página).
-2. Equipamiento en detalle.
-3. Una persona entrenando.
+- El visto bueno de Joaquín a la vista previa.
 
 ## Para publicarla
 
-1. Cargar las fotos en `assets/images/` (avif y webp, versión de 640 px).
-2. Quitar el `noindex` y el comentario del `<head>`. El JSON-LD ya está; sumar VideoObject si el video es contenido y no solo fondo.
-3. Sumarla a `sitemap.xml`, al menú y al pie de todas las páginas, y como tarjeta en Disciplinas de la portada.
-4. Pedir la indexación en Search Console y Bing.
+1. Quitar el `noindex` y el comentario del `<head>`. El JSON-LD ya está.
+2. Sumarla a `sitemap.xml` (con sus imágenes), al menú y al pie de todas las páginas, y como tarjeta en Disciplinas de la portada.
+3. Pedir la indexación en Search Console y Bing.
