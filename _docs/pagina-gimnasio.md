@@ -4,7 +4,7 @@ Está en `/gimnasio/`, con enlaces en el menú, el pie, la tarjeta 04 de Discipl
 
 ## Datos confirmados (Joaquín, 2026-12-29)
 
-- Horario: 8:30 hasta el cierre. Lunes, martes y jueves, 23:00; miércoles y viernes, 22:00.
+- Horario (corregido por Joaquín el 2026-12-30): de 8:30 a 11:30 y de 15:00 al cierre. Lunes, martes y jueves, 23:00; miércoles y viernes, 22:00. Al mediodía cierra, igual que el resto del club.
 - Uso libre: los días que se quiera, una vez por día, solo o combinado con disciplinas.
 - Las 2 clases de prueba gratis valen también para el gimnasio. Edad mínima: 12 años.
 - Equipamiento: rack de pesas, press de banca, mancuernas, polea, máquina de cuádriceps, máquina de remo, pelotas medicinales, patio para pasadas (no sale en las fotos) y las máquinas que se vean en el material.
